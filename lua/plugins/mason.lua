@@ -29,9 +29,9 @@ return {
 	{
 		"williamboman/mason.nvim",
 		-- for some reason, even using config, the following doesn't work
-		--opts = {
-		--	ensure_installed = language_servers,
-		--}
+		opts = {
+			--ensure_installed = language_servers,
+		}
 	},
 	{ "williamboman/mason-lspconfig.nvim", opts = {} },
 	{
