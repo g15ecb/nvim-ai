@@ -8,6 +8,7 @@ local on_attach = function(client, bufnr)
 	vim.keymap.set('n', '<space>a', vim.lsp.buf.code_action, bufopts)
 end
 
+-- at present these are only used when registering hooks for lsp, not installing - see below
 local language_servers = {
 	"yamlls",
 	"jsonls",
@@ -27,9 +28,10 @@ local language_servers = {
 return {
 	{
 		"williamboman/mason.nvim",
-		opts = {
-			ensure_installed = language_servers,
-		}
+		-- for some reason, even using config, the following doesn't work
+		--opts = {
+		--	ensure_installed = language_servers,
+		--}
 	},
 	{ "williamboman/mason-lspconfig.nvim", opts = {} },
 	{
