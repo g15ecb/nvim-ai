@@ -60,7 +60,7 @@ return {
 				}),
 				sources = cmp.config.sources({
 					{ name = "nvim_lsp", group_index = 2 },
-					{ name = "vsnip" }, -- For vsnip users.
+					--{ name = "vsnip" }, -- For vsnip users.
 					{ name = "buffer" },
 					{ name = "copilot",  group_index = 2 },
 					{
