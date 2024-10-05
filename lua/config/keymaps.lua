@@ -13,44 +13,48 @@ vim.keymap.set('n', '<space>q', vim.diagnostic.setloclist, opts)
 
 -- telescope
 vim.keymap.set("n", "<leader>b", function()
-	require('telescope.builtin').buffers()
+  require('telescope.builtin').buffers()
 end)
 
 vim.keymap.set("n", "<leader>f", function()
-	require('telescope.builtin').find_files()
+  require('telescope.builtin').find_files()
 end)
 
 vim.keymap.set("n", "<leader>fg", function()
-	require('telescope.builtin').live_grep()
+  require('telescope.builtin').live_grep()
+end)
+
+vim.keymap.set("n", "t", function()
+  require("neotest").run.run()
 end)
 
 -- lsp
 vim.keymap.set("n", "ls", function()
-	require('telescope.builtin').lsp_document_symbols()
+  require('telescope.builtin').lsp_document_symbols()
 end)
 
 vim.keymap.set("n", "lw", function()
-	require('telescope.builtin').lsp_dynamic_workspace_symbols()
+  require('telescope.builtin').lsp_dynamic_workspace_symbols()
 end)
 
 vim.keymap.set("n", "li", function()
-	require('telescope.builtin').lsp_incoming_calls()
+  require('telescope.builtin').lsp_incoming_calls()
 end)
 
 vim.keymap.set("n", "lo", function()
-	require('telescope.builtin').lsp_outgoing_calls()
+  require('telescope.builtin').lsp_outgoing_calls()
 end)
 
 vim.keymap.set("n", "lr", function()
-	require('telescope.builtin').lsp_references()
+  require('telescope.builtin').lsp_references()
 end)
 
 vim.keymap.set("n", "gd", function()
-	require('telescope.builtin').lsp_definitions()
+  require('telescope.builtin').lsp_definitions()
 end)
 
 vim.keymap.set("n", "gi", function()
-	require('telescope.builtin').lsp_implementations()
+  require('telescope.builtin').lsp_implementations()
 end)
 
 -- a lua version of copilot is used which has nvim cmp integration, see copilot.lua

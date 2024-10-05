@@ -1,1 +1,25 @@
-return { "nvim-treesitter/nvim-treesitter", build = ":TSUpdate" }
+return {
+  "nvim-treesitter/nvim-treesitter",
+  config = function()
+    require("nvim-treesitter.configs").setup({
+      ensure_installed = {
+        "c",
+        "lua",
+        "vim",
+        "vimdoc",
+        "zig",
+        "java",
+        "javascript",
+        "python",
+        "rust",
+        "cpp",
+        "bash",
+        "fish",
+        "toml",
+        "json",
+        "yaml"
+      }
+    })
+  end,
+  build = ":TSUpdate"
+}
