@@ -1,9 +1,12 @@
 local on_attach = function(client, bufnr)
-	local bufopts = { noremap = true, silent = true, buffer = bufnr }
-	vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, bufopts)
-	vim.keymap.set('n', 'H', vim.lsp.buf.hover, bufopts)
-	vim.keymap.set('n', '<space>r', vim.lsp.buf.rename, bufopts)
-	vim.keymap.set('n', '<space>a', vim.lsp.buf.code_action, bufopts)
+	vim.keymap.set('n', 'gD', vim.lsp.buf.declaration,
+		{ noremap = true, silent = true, buffer = bufnr, desc = "Go to declaration" })
+	vim.keymap.set('n', 'H', vim.lsp.buf.hover,
+		{ noremap = true, silent = true, buffer = bufnr, desc = "Show Hover" })
+	vim.keymap.set('n', '<space>r', vim.lsp.buf.rename,
+		{ noremap = true, silent = true, buffer = bufnr, desc = "Rename" })
+	vim.keymap.set('n', '<space>a', vim.lsp.buf.code_action,
+		{ noremap = true, silent = true, buffer = bufnr, desc = "Code Action" })
 end
 
 -- at present these are only used when registering hooks for lsp, not installing - see below

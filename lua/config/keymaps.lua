@@ -1,61 +1,62 @@
 -- basics
-vim.keymap.set("n", "<leader>w", ":w<CR>")
-vim.keymap.set("n", "<leader>o", ":only<CR>")
-vim.keymap.set("n", "<leader>d", ":bd<CR>")
-vim.keymap.set("n", "<C-j>", ":wincmd j<CR>")
-vim.keymap.set("n", "<C-k>", ":wincmd k<CR>")
+vim.keymap.set("n", "<leader>w", ":w<CR>", { desc = "Save" })
+vim.keymap.set("n", "<leader>o", ":only<CR>", { desc = "Other window" })
+vim.keymap.set("n", "<leader>d", ":bd<CR>", { desc = "Delete" })
+vim.keymap.set("n", "<C-j>", ":wincmd j<CR>", { desc = "Move down" })
+vim.keymap.set("n", "<C-k>", ":wincmd k<CR>", { desc = "Move up" })
 
-local opts = { noremap = true, silent = true }
-vim.keymap.set('n', '<space>e', vim.diagnostic.open_float, opts)
-vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, opts)
-vim.keymap.set('n', ']d', vim.diagnostic.goto_next, opts)
-vim.keymap.set('n', '<space>q', vim.diagnostic.setloclist, opts)
+vim.keymap.set('n', '<space>e', vim.diagnostic.open_float,
+	{ noremap = true, silent = true, desc = "Open diagnostic float" })
+vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, { noremap = true, silent = true, desc = "Diagnostic previous" })
+vim.keymap.set('n', ']d', vim.diagnostic.goto_next, { noremap = true, silent = true, desc = "Diagnostic next" })
+vim.keymap.set('n', '<space>q', vim.diagnostic.setloclist,
+	{ noremap = true, silent = true, desc = "Diagnostic show locations" })
 
 -- telescope
 vim.keymap.set("n", "<leader>b", function()
-  require('telescope.builtin').buffers()
-end)
+	require('telescope.builtin').buffers()
+end, { desc = "Show Buffers" })
 
 vim.keymap.set("n", "<leader>f", function()
-  require('telescope.builtin').find_files()
-end)
+	require('telescope.builtin').find_files()
+end, { desc = "Find Files" })
 
 vim.keymap.set("n", "<leader>fg", function()
-  require('telescope.builtin').live_grep()
-end)
+	require('telescope.builtin').live_grep()
+end, { desc = "Live Grep" })
 
 vim.keymap.set("n", "t", function()
-  require("neotest").run.run()
-end)
+	require("neotest").run.run()
+end, { desc = "Run tests" })
 
 -- lsp
 vim.keymap.set("n", "ls", function()
-  require('telescope.builtin').lsp_document_symbols()
-end)
+	require('telescope.builtin').lsp_document_symbols()
+end, { desc = "Show symbols" })
 
 vim.keymap.set("n", "lw", function()
-  require('telescope.builtin').lsp_dynamic_workspace_symbols()
-end)
+	require('telescope.builtin').lsp_dynamic_workspace_symbols()
+end, { desc = "Show workspace symbols" })
 
 vim.keymap.set("n", "li", function()
-  require('telescope.builtin').lsp_incoming_calls()
-end)
+	require('telescope.builtin').lsp_incoming_calls()
+end, { desc = "Show incoming calls" })
 
 vim.keymap.set("n", "lo", function()
-  require('telescope.builtin').lsp_outgoing_calls()
-end)
+	require('telescope.builtin').lsp_outgoing_calls()
+end, { desc = "Show outgoing calls" })
 
 vim.keymap.set("n", "lr", function()
-  require('telescope.builtin').lsp_references()
-end)
+	require('telescope.builtin').lsp_references()
+end, { desc = "Show references" })
 
 vim.keymap.set("n", "gd", function()
-  require('telescope.builtin').lsp_definitions()
-end)
+	require('telescope.builtin').lsp_definitions()
+end, { desc = "Go to definition" })
 
 vim.keymap.set("n", "gi", function()
-  require('telescope.builtin').lsp_implementations()
-end)
+	require('telescope.builtin').lsp_implementations()
+end, { desc = "Go to implementation" })
 
 -- a lua version of copilot is used which has nvim cmp integration, see copilot.lua
 -- copilot
@@ -69,5 +70,5 @@ end)
 --	{ silent = true, expr = true, desc = "Copilot dummy accept" }
 --)
 
-vim.keymap.set("n", "cc", ":CopilotChatExplain()<CR>")
-vim.keymap.set("x", "e", ":CopilotChatExplain()<CR>")
+vim.keymap.set("n", "cc", ":CopilotChatExplain()<CR>", { desc = "Copilot Chat Explain" })
+vim.keymap.set("x", "e", ":CopilotChatExplain()<CR>", { desc = "Copilot Chat Explain Selection" })
