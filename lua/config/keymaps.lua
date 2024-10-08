@@ -70,5 +70,6 @@ end, { desc = "Go to implementation" })
 --	{ silent = true, expr = true, desc = "Copilot dummy accept" }
 --)
 
-vim.keymap.set("n", "cc", ":CopilotChatExplain()<CR>", { desc = "Copilot Chat Explain" })
-vim.keymap.set("x", "e", ":CopilotChatExplain()<CR>", { desc = "Copilot Chat Explain Selection" })
+vim.keymap.set("n", "cc", ":CopilotChatExplain<CR>", { desc = "Copilot Chat Explain" })
+vim.keymap.set("x", "e", ":CopilotChatExplain<CR>", { desc = "Copilot Chat Explain Selection" })
+vim.keymap.set("n", "co", ":CopilotChatOpen<CR>", { desc = "Copilot Chat Open" })
