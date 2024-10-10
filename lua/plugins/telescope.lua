@@ -26,6 +26,8 @@ return {
 			},
 			lsp_references = {
 				theme = "ivy",
+				previewer = false,
+				show_line = false,
 			},
 			lsp_dynamic_workspace_symbols = {
 				theme = "ivy",
