@@ -21,3 +21,4 @@ vim.o.cursorline = true
 --highlight clear CursorLine
 --highlight clear SignColumn " make the gutter same colour as lines
 --set colorcolumn=100
+vim.opt.signcolumn = "yes"

@@ -17,7 +17,8 @@ return {
         "fish",
         "toml",
         "json",
-        "yaml"
+        "yaml",
+        "typst"
       }
     })
   end,
