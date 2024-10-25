@@ -22,9 +22,10 @@ local language_servers = {
 	"texlab",
 	"pyright",
 	"gopls",
+	--"ts_ls",
+	"zls",
 	"ruff_lsp",
-	"ts_ls",
-	"zls"
+	"denols"
 }
 return {
 	{
@@ -51,9 +52,11 @@ return {
 	{
 		'nvimdev/lspsaga.nvim',
 		event = 'LspAttach', -- I added this, if it causes issues remove
-		opts = {},
-		--config = function()
-		--  require('lspsaga').setup({})
-		--end,
+		opts = {
+			outline = {
+				win_width = 50,
+			},
+			lightbulb = { enable = false, }
+		}
 	}
 }

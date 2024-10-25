@@ -60,6 +60,9 @@ vim.keymap.set("n", "gi", function()
   require('telescope.builtin').lsp_implementations()
 end, { desc = "Go to implementation" })
 
+vim.keymap.set("n", "lf", ":Lspsaga finder<CR>", { desc = "Lspsaga Finder" })
+vim.keymap.set("n", "lo", ":Lspsaga outline<CR>", { desc = "Lspsaga Outline" })
+
 -- a lua version of copilot is used which has nvim cmp integration, see copilot.lua
 -- copilot
 -- there's some conflict with nvim-cmp, so see cmp.lua for the other part
