@@ -19,13 +19,13 @@ local language_servers = {
 	"lua_ls",
 	"clangd",
 	"jdtls",
-	"texlab",
 	"pyright",
 	"gopls",
-	--"ts_ls",
-	"zls",
 	"ruff_lsp",
-	"denols"
+	"denols",
+	"gopls",
+	"typos_lsp",
+	"gleam"
 }
 return {
 	{
