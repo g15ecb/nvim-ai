@@ -21,11 +21,12 @@ local language_servers = {
 	"jdtls",
 	"pyright",
 	"gopls",
-	"ruff_lsp",
+	"ruff",
 	"denols",
 	"gopls",
 	"typos_lsp",
-	"gleam"
+	"gleam",
+	"typst_lsp"
 }
 return {
 	{

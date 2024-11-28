@@ -18,7 +18,8 @@ return {
 				"toml",
 				"json",
 				"yaml",
-				"go"
+				"go",
+				"typst"
 			},
 			highlight = {
 				enable = true,

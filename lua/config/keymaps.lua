@@ -26,7 +26,7 @@ vim.keymap.set("n", "<leader>fg", function()
 	require('telescope.builtin').live_grep()
 end, { desc = "Live Grep" })
 
-vim.keymap.set("n", "t", function()
+vim.keymap.set("n", "r", function()
 	require("neotest").run.run()
 end, { desc = "Run tests" })
 
