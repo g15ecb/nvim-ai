@@ -30,7 +30,8 @@ return {
 				layout = 'float',
 				width = 0.9, -- fractional width of parent, or absolute width in columns when > 1
 				height = 0.9
-			}
+			},
+			model = 'claude-3.5-sonnet'
 		},
 		-- See Commands section for default commands if you want to lazy load on them
 	}
