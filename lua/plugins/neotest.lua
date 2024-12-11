@@ -6,11 +6,6 @@ return {
 				adapters = {
 					require("neotest-python"),
 					require("neotest-rust")
-					--require("neotest-zig")({
-					--	dap = {
-					--		adapter = "lldb",
-					--	}
-					--})
 				}
 			})
 	end,
@@ -21,6 +16,5 @@ return {
 		"nvim-treesitter/nvim-treesitter",
 		"nvim-neotest/neotest-python",
 		"rouge8/neotest-rust"
-		--"lawrence-laz/neotest-zig"
 	}
 }

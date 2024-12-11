@@ -26,7 +26,7 @@ local language_servers = {
 	"gopls",
 	"typos_lsp",
 	"gleam",
-	"typst_lsp"
+	--"typst_lsp"
 }
 return {
 	{
