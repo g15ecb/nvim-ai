@@ -23,7 +23,7 @@ vim.keymap.set("n", "<leader>f", function()
   require('telescope.builtin').find_files()
 end, { desc = "Find Files" })
 
-vim.keymap.set("n", "<leader>fg", function()
+vim.keymap.set("n", "<leader>g", function()
   require('telescope.builtin').live_grep()
 end, { desc = "Live Grep" })
 
@@ -31,43 +31,10 @@ vim.keymap.set("n", "r", function()
   require("neotest").run.run()
 end, { desc = "Run tests" })
 
--- lsp
-vim.keymap.set("n", ",s", function()
-  require('telescope.builtin').lsp_document_symbols()
-end, { desc = "Show symbols" })
-
-vim.keymap.set("n", ",w", function()
-  require('telescope.builtin').lsp_dynamic_workspace_symbols()
-end, { desc = "Show workspace symbols" })
-
-vim.keymap.set("n", ",i", function()
-  require('telescope.builtin').lsp_incoming_calls()
-end, { desc = "Show incoming calls" })
-
-vim.keymap.set("n", ",o", function()
-  require('telescope.builtin').lsp_outgoing_calls()
-end, { desc = "Show outgoing calls" })
-
-vim.keymap.set("n", ",r", function()
-  require('telescope.builtin').lsp_references()
-end, { desc = "Show references" })
-
 vim.keymap.set("n", "pd", ":Lspsaga peek_definition<CR>", { desc = "Peek definition" })
-
-vim.keymap.set("n", "gd", function()
-  require('telescope.builtin').lsp_definitions()
-end, { desc = "Go to definition" })
-
-vim.keymap.set("n", "gi", function()
-  require('telescope.builtin').lsp_implementations()
-end, { desc = "Go to implementation" })
-
-vim.keymap.set("n", ",f", ":Lspsaga finder<CR>", { desc = "Lspsaga Finder" })
-vim.keymap.set("n", ",o", ":Lspsaga outline<CR>", { desc = "Lspsaga Outline" })
-
-vim.keymap.set("n", ",c", function()
-  require('neogit').open()
-end, { desc = "Git status" })
+vim.keymap.set("n", "gd", ":Lspsaga goto_definition<CR>", { desc = "Goto definition" })
+vim.keymap.set("n", "go", ":Lspsaga outline<CR>", { desc = "Show Outline" })
+vim.keymap.set("n", "gi", ":Lspsaga incoming_calls<CR>", { desc = "Show Incoming Calls" })
 
 vim.keymap.set("n", "cc", ":CopilotChatExplain<CR>", { desc = "Copilot Chat Explain" })
 vim.keymap.set("x", "e", ":CopilotChatExplain<CR>", { desc = "Copilot Chat Explain Selection" })
