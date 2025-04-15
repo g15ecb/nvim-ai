@@ -22,13 +22,13 @@ return {
 			{ "zbirenbaum/copilot.lua" }, -- or github/copilot.vim
 			{ "nvim-lua/plenary.nvim", branch = "master" }, -- for curl, log wrapper
 		},
-		build = "make tiktoken",              -- Only on MacOS or Linux
+		build = "make tiktoken",           -- Only on MacOS or Linux
 		opts = {
-			debug = true,                 -- Enable debugging
+			debug = false,             -- Enable debugging
 			-- See Configuration section for rest
 			window = {
 				layout = 'float',
-				width = 0.9, -- fractional width of parent, or absolute width in columns when > 1
+				width = 0.6, -- fractional width of parent, or absolute width in columns when > 1
 				height = 0.9
 			},
 			--model = 'o1'
