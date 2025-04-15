@@ -18,7 +18,6 @@ local language_servers = {
 	"dockerls",
 	"lua_ls",
 	"clangd",
-	"jdtls",
 	"pyright",
 	"gopls",
 	"ruff",
@@ -26,6 +25,7 @@ local language_servers = {
 	"gopls",
 	"typos_lsp",
 	"gleam",
+	"clojure_lsp"
 	--"typst_lsp"
 }
 return {

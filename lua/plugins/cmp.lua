@@ -62,7 +62,7 @@ return {
 					{ name = "nvim_lsp", group_index = 2 },
 					--{ name = "vsnip" }, -- For vsnip users.
 					{ name = "buffer" },
-					{ name = "copilot",  group_index = 2 },
+					--{ name = "copilot",  group_index = 2 },
 					{
 						name = "lazydev",
 						group_index = 0, -- set group index to 0 to skip loading LuaLS completions
