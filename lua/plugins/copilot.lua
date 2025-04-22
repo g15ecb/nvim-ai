@@ -31,7 +31,7 @@ return {
 				width = 0.6, -- fractional width of parent, or absolute width in columns when > 1
 				height = 0.9
 			},
-			--model = 'o1'
+			model = 'gemini-2.5-pro'
 			--model = 'claude-3.5-sonnet'
 		},
 		-- See Commands section for default commands if you want to lazy load on them

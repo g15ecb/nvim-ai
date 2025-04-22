@@ -2,7 +2,7 @@ return {
 	"shortcuts/no-neck-pain.nvim",
 	version = "*",
 	opts = {
-		width = 120,
+		width = 125,
 		autocmds = {
 			enableOnVimEnter = true
 		}
