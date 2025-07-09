@@ -4,9 +4,7 @@ return {
 		require("neotest").setup(
 			{
 				adapters = {
-					require("neotest-python"),
 					require("neotest-rust"),
-					require("neotest-golang")
 				}
 			})
 	end,
@@ -15,8 +13,6 @@ return {
 		"nvim-lua/plenary.nvim",
 		"antoinemadec/FixCursorHold.nvim",
 		"nvim-treesitter/nvim-treesitter",
-		"nvim-neotest/neotest-python",
 		"rouge8/neotest-rust",
-		{ "fredrikaverpil/neotest-golang", version = "*" }, -- Installation
 	}
 }

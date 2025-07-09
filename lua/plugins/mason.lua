@@ -13,20 +13,8 @@ end
 local language_servers = {
 	"yamlls",
 	"jsonls",
-	"terraformls",
 	"rust_analyzer",
-	"dockerls",
 	"lua_ls",
-	"clangd",
-	"pyright",
-	"gopls",
-	"ruff",
-	"denols",
-	"gopls",
-	"typos_lsp",
-	"gleam",
-	"clojure_lsp"
-	--"typst_lsp"
 }
 return {
 	{
