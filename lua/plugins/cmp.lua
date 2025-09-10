@@ -12,22 +12,12 @@ return {
 			},
 		},
 	},
-	{ "onsails/lspkind.nvim", opts = {} },
 	{ "Bilal2453/luvit-meta", lazy = true }, -- optional `vim.uv` typings
 	{
 		"hrsh7th/nvim-cmp",
-		--depends = { "hrsh7th/cmp-buffer", "hrsh7th/cmp-nvim-lsp", "onsails/lspkind.nvim" },
 		config = function()
 			local cmp = require 'cmp'
-			local lspkind = require("lspkind")
 			cmp.setup({
-				formatting = {
-					format = lspkind.cmp_format({
-						mode = "symbol",
-						max_width = 50,
-						symbol_map = { Copilot = "" }
-					})
-				},
 				snippet = {
 					-- REQUIRED - you must specify a snippet engine
 					expand = function(args)

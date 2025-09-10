@@ -5,8 +5,6 @@ local on_attach = function(client, bufnr)
 		{ noremap = true, silent = true, buffer = bufnr, desc = "Show Hover" })
 	vim.keymap.set('n', '<space>r', vim.lsp.buf.rename,
 		{ noremap = true, silent = true, buffer = bufnr, desc = "Rename" })
-	vim.keymap.set('n', '<space>a', ":Lspsaga code_action<CR>",
-		{ noremap = true, silent = true, buffer = bufnr, desc = "Code Action" })
 end
 
 -- at present these are only used when registering hooks for lsp, not installing - see below
@@ -38,14 +36,4 @@ return {
 			end
 		end
 	},
-	{
-		'nvimdev/lspsaga.nvim',
-		event = 'LspAttach', -- I added this, if it causes issues remove
-		opts = {
-			outline = {
-				win_width = 50,
-			},
-			lightbulb = { enable = false, }
-		}
-	}
 }
