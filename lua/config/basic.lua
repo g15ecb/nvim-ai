@@ -8,8 +8,8 @@
 --vim.keymap.del('v', ',')  -- Visual mode
 --vim.keymap.del('i', ',')  -- Insert mode
 
-vim.g.mapleader = ","
-vim.g.maplocalleader = ","
+vim.g.mapleader = ";"
+vim.g.maplocalleader = ";"
 --vim.g.maplocalleader = "\\"
 vim.bo.ts = 2
 vim.bo.sw = 2
