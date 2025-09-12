@@ -4,8 +4,13 @@
 --   bo is buffer scoped options
 --   o is general scope options
 
-vim.g.mapleader = ";"
-vim.g.maplocalleader = "\\"
+--vim.keymap.del('n', ',')  -- Normal mode
+--vim.keymap.del('v', ',')  -- Visual mode
+--vim.keymap.del('i', ',')  -- Insert mode
+
+vim.g.mapleader = ","
+vim.g.maplocalleader = ","
+--vim.g.maplocalleader = "\\"
 vim.bo.ts = 2
 vim.bo.sw = 2
 vim.bo.et = true
@@ -22,3 +27,16 @@ vim.o.cursorline = true
 --highlight clear SignColumn " make the gutter same colour as lines
 --set colorcolumn=100
 vim.opt.signcolumn = "yes"
+
+-- Automatically reload files when they change on disk
+vim.o.autoread = true
+vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained", "CursorHold", "CursorHoldI" }, {
+	pattern = "*",
+	command = "if mode() != 'c' | checktime | endif",
+})
+
+-- Optional: Add a notification when a file is reloaded
+vim.api.nvim_create_autocmd({ "FileChangedShellPost" }, {
+	pattern = "*",
+	command = 'echohl WarningMsg | echo "File changed on disk. Buffer reloaded." | echohl None',
+})
