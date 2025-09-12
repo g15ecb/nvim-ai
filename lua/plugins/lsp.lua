@@ -16,7 +16,7 @@ return {
           "pyright",
           "rust_analyzer",
           "gopls",
-          "tsserver",
+          "ts_ls",
         },
         automatic_installation = true,
       })
@@ -63,7 +63,7 @@ return {
         pyright = {},
         rust_analyzer = {},
         gopls = {},
-        tsserver = {},
+        ts_ls = {},
       }
 
       for name, opts in pairs(servers) do
