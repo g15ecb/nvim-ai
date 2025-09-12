@@ -29,3 +29,8 @@ end, { desc = "Live Grep" })
 vim.keymap.set("n", "<leader>?", function()
   require('telescope.builtin').keymaps()
 end, { desc = "Search Keymaps" })
+
+-- help cheat sheet
+vim.keymap.set("n", "<leader>h", function()
+  require('config.help').open()
+end, { desc = "Open Cheat Sheet" })
