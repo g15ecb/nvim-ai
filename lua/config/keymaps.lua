@@ -24,3 +24,8 @@ vim.keymap.set("n", "gl", function()
 end, { desc = "Live Grep" })
 
 --vim.keymap.set("n", "gl", ":Treesitter ", { desc = "Disable recording" })
+
+-- quick keymap search
+vim.keymap.set("n", "<leader>?", function()
+  require('telescope.builtin').keymaps()
+end, { desc = "Search Keymaps" })

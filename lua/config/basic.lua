@@ -28,6 +28,10 @@ vim.o.cursorline = true
 --set colorcolumn=100
 vim.opt.signcolumn = "yes"
 
+-- which-key needs a reasonable timeout to display hints
+vim.o.timeout = true
+vim.o.timeoutlen = 400
+
 -- Automatically reload files when they change on disk
 vim.o.autoread = true
 vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained", "CursorHold", "CursorHoldI" }, {
