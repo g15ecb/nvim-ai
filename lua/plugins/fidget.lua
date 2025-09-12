@@ -9,7 +9,6 @@ return {
         progress_icon = { pattern = "dots", period = 1 },
       },
     },
-    notification = { window = { border = "rounded" } },
+    notification = { window = { border = "rounded", winblend = 0 } },
   },
 }
-

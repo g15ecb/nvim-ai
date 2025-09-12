@@ -20,6 +20,7 @@ return {
           "rust_analyzer",
           "gopls",
           "ts_ls",
+          "jdtls",
         },
         automatic_installation = true,
       })
