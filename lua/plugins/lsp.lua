@@ -71,6 +71,26 @@ return {
         opts.on_attach = on_attach
         lspconfig[name].setup(opts)
       end
+
+      -- Diagnostics and UI polish
+      local signs = { Error = " ", Warn = " ", Hint = " ", Info = " " }
+      for type, icon in pairs(signs) do
+        local hl = "DiagnosticSign" .. type
+        vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = hl })
+      end
+
+      vim.diagnostic.config({
+        virtual_text = { prefix = "●", spacing = 2 },
+        severity_sort = true,
+        float = { border = "rounded", source = "if_many" },
+        signs = true,
+        underline = true,
+        update_in_insert = false,
+      })
+
+      local handlers = vim.lsp.handlers
+      handlers["textDocument/hover"] = vim.lsp.with(handlers.hover, { border = "rounded" })
+      handlers["textDocument/signatureHelp"] = vim.lsp.with(handlers.signature_help, { border = "rounded" })
     end,
   },
 }
