@@ -46,7 +46,7 @@ return {
         map_nw("n", "gr", function() require('glance').open('references') end, "LSP: Peek References")
         map_nw("n", "gi", function() require('glance').open('implementations') end, "LSP: Peek Implementations")
         map_nw("n", "gy", function() require('glance').open('type_definitions') end, "LSP: Peek Type Definitions")
-        map("n", "K", vim.lsp.buf.hover, "LSP: Hover")
+        map("n", "H", vim.lsp.buf.hover, "LSP: Hover")
         map("n", "<leader>rn", vim.lsp.buf.rename, "LSP: Rename Symbol")
         map({"n","v"}, "<leader>ca", vim.lsp.buf.code_action, "LSP: Code Action")
         map("n", "[d", vim.diagnostic.goto_prev, "LSP: Prev Diagnostic")
