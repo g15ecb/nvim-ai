@@ -54,6 +54,8 @@ return {
       local map = function(mode, lhs, rhs, desc)
         vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc })
       end
+      -- Keep LSP keymaps consistent with other servers
+      map("n", "H", vim.lsp.buf.hover, "LSP: Hover")
       map("n", "<leader>lo", jdtls.organize_imports, "Java: Organize Imports")
       map("n", "<leader>lt", jdtls.test_class, "Java: Test Class")
       map("n", "<leader>ln", jdtls.test_nearest_method, "Java: Test Nearest")
@@ -89,4 +91,3 @@ return {
     })
   end,
 }
-

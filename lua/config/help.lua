@@ -53,7 +53,7 @@ function M.open()
     "  gi           Peek implementations (Glance)",
     "  gy           Peek type definitions (Glance)",
     "  gD           Go to declaration",
-    "  K            Hover",
+    "  H            Hover",
     "  <leader>rn   Rename symbol",
     "  <leader>ca   Code action",
     "  <leader>lf   Format buffer",
@@ -74,4 +74,3 @@ function M.open()
 end
 
 return M
-
