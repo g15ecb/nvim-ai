@@ -33,27 +33,7 @@ return {
         capabilities.textDocument.completion.completionItem.snippetSupport = false
       end
 
-      -- Common on_attach: keymaps per-buffer when LSP starts
-      local on_attach = function(_, bufnr)
-        local map = function(mode, lhs, rhs, desc)
-          vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc })
-        end
-        local map_nw = function(mode, lhs, rhs, desc)
-          vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc, nowait = true })
-        end
-        map_nw("n", "gd", function() require('glance').open('definitions') end, "LSP: Peek Definitions")
-        map_nw("n", "gD", vim.lsp.buf.declaration, "LSP: Goto Declaration")
-        map_nw("n", "gr", function() require('glance').open('references') end, "LSP: Peek References")
-        map_nw("n", "gi", function() require('glance').open('implementations') end, "LSP: Peek Implementations")
-        map_nw("n", "gy", function() require('glance').open('type_definitions') end, "LSP: Peek Type Definitions")
-        map("n", "H", vim.lsp.buf.hover, "LSP: Hover")
-        map("n", "<leader>rn", vim.lsp.buf.rename, "LSP: Rename Symbol")
-        map({"n","v"}, "<leader>ca", vim.lsp.buf.code_action, "LSP: Code Action")
-        map("n", "[d", vim.diagnostic.goto_prev, "LSP: Prev Diagnostic")
-        map("n", "]d", vim.diagnostic.goto_next, "LSP: Next Diagnostic")
-        map("n", "<leader>e", vim.diagnostic.open_float, "LSP: Line Diagnostics")
-        map("n", "<leader>lf", function() vim.lsp.buf.format({ async = true }) end, "LSP: Format Buffer")
-      end
+      -- Keymaps are set globally on LspAttach in config/keymaps.lua
 
       -- Server-specific setups
       local servers = {
@@ -76,7 +56,7 @@ return {
 
       for name, opts in pairs(servers) do
         opts.capabilities = capabilities
-        opts.on_attach = on_attach
+        -- on_attach handled globally via LspAttach autocmd
         lspconfig[name].setup(opts)
       end
 
