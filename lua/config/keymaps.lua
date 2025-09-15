@@ -11,9 +11,14 @@ vim.keymap.set("n", "<leader>b", function()
 	require('telescope.builtin').buffers()
 end, { desc = "Show Buffers" })
 
+-- Prefer git_files (fast), fallback to find_files
 vim.keymap.set("n", "<leader>f", function()
-	require('telescope.builtin').find_files()
-end, { desc = "Find Files" })
+  local builtin = require('telescope.builtin')
+  local ok = pcall(builtin.git_files, { show_untracked = true })
+  if not ok then
+    builtin.find_files()
+  end
+end, { desc = "Project Files" })
 
 vim.keymap.set("n", "<leader>g", function()
 	require('telescope.builtin').live_grep()
