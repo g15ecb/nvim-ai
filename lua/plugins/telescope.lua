@@ -7,6 +7,9 @@ return {
 	opts = {
 		defaults = {
 			path_display = { "smart" },
+			-- Reduce overhead from icons
+			color_devicons = false,
+			disable_devicons = true,
 		},
 		pickers = {
 			find_files = {
