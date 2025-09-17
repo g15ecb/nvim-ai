@@ -19,7 +19,8 @@ return {
 				"json",
 				"yaml",
 				"go",
-				"typst"
+				"typst",
+				"zig"
 			},
 			highlight = {
 				enable = true,
