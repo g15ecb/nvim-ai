@@ -29,3 +29,45 @@ vim.keymap.set("n", "gl", function()
 end, { desc = "Live Grep" })
 
 --vim.keymap.set("n", "gl", ":Treesitter ", { desc = "Disable recording" })
+
+-- quick keymap search
+vim.keymap.set("n", "<leader>?", function()
+  require('telescope.builtin').keymaps()
+end, { desc = "Search Keymaps" })
+
+-- help cheat sheet
+vim.keymap.set("n", "<leader>h", function()
+  require('config.help').open()
+end, { desc = "Open Cheat Sheet" })
+
+-- LSP buffer-local keymaps (single source of truth)
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = vim.api.nvim_create_augroup("LspKeymaps", { clear = true }),
+  callback = function(args)
+    local bufnr = args.buf
+    local function map(mode, lhs, rhs, desc, opts)
+      local o = vim.tbl_extend("force", { buffer = bufnr, desc = desc }, opts or {})
+      vim.keymap.set(mode, lhs, rhs, o)
+    end
+
+    -- Navigation (Glance where applicable)
+    map("n", "gd", function() require('glance').open('definitions') end,        "LSP: Peek Definitions",       { nowait = true })
+    map("n", "gr", function() require('glance').open('references') end,         "LSP: Peek References",        { nowait = true })
+    map("n", "gi", function() require('glance').open('implementations') end,    "LSP: Peek Implementations",   { nowait = true })
+    map("n", "gy", function() require('glance').open('type_definitions') end,   "LSP: Peek Type Definitions",  { nowait = true })
+    map("n", "gD", vim.lsp.buf.declaration,                                      "LSP: Goto Declaration",       { nowait = true })
+
+    -- Info/actions
+    map("n", "H",  vim.lsp.buf.hover,               "LSP: Hover")
+    map("n", "<leader>rn", vim.lsp.buf.rename,      "LSP: Rename Symbol")
+    map({"n","v"}, "<leader>ca", vim.lsp.buf.code_action, "LSP: Code Action")
+
+    -- Diagnostics
+    map("n", "[d", vim.diagnostic.goto_prev,        "LSP: Prev Diagnostic")
+    map("n", "]d", vim.diagnostic.goto_next,        "LSP: Next Diagnostic")
+    map("n", "<leader>e", vim.diagnostic.open_float, "LSP: Line Diagnostics")
+
+    -- Formatting
+    map("n", "<leader>lf", function() vim.lsp.buf.format({ async = true }) end, "LSP: Format Buffer")
+  end,
+})

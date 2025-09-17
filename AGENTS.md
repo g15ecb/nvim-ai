@@ -17,3 +17,6 @@ Commits follow short, lower-case summaries (see `git log --oneline`). Use the im
 
 ## Agent Setup Tips
 Before contributing, run `:Mason` to confirm formatter binaries (Stylua, Prettierd, Shfmt) are installed. If authentication-sensitive plugins (e.g., Copilot) misbehave, clear `~/.config/github-copilot/` and re-authenticate, as noted in `README.md`.
+
+## Security & Configuration Tips
+Never commit tokens or secrets. Copilot auth lives in `~/.config/github-copilot/`; clear it if authentication breaks. Use a Nerd Font for icons and keep the configuration path-agnostic so it works across platforms.
