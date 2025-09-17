@@ -20,7 +20,8 @@ return {
 					"rust_analyzer",
 					"gopls",
 					"ts_ls",
-					"clangd"
+					"clangd",
+					"zls"
 				},
 				automatic_installation = true,
 			})
@@ -52,6 +53,8 @@ return {
 				rust_analyzer = {},
 				gopls = {},
 				ts_ls = {},
+				-- Gleam LSP ships with the gleam compiler; install it via the system package manager.
+				gleam = {},
 			}
 
 			for name, opts in pairs(servers) do
