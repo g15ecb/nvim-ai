@@ -26,7 +26,11 @@ return {
 				automatic_installation = true,
 			})
 
-			local lspconfig = require("lspconfig")
+			-- Prefer the native vim.lsp.config workflow on Nvim 0.11+
+			local has_modern_lsp = type(vim.lsp) == "table"
+				and type(vim.lsp.config) == "table"
+				and type(vim.lsp.enable) == "function"
+			local lspconfig = has_modern_lsp and nil or require("lspconfig")
 			local capabilities = require("cmp_nvim_lsp").default_capabilities()
 			-- Keep current completion engine without adding a snippet plugin
 			-- by disabling LSP snippet completion items.
@@ -58,9 +62,16 @@ return {
 			}
 
 			for name, opts in pairs(servers) do
-				opts.capabilities = capabilities
+				local server_opts = vim.tbl_deep_extend("force", {}, opts or {}, {
+					capabilities = capabilities,
+				})
 				-- on_attach handled globally via LspAttach autocmd
-				lspconfig[name].setup(opts)
+				if has_modern_lsp then
+					vim.lsp.config(name, server_opts)
+					vim.lsp.enable(name)
+				else
+					lspconfig[name].setup(server_opts)
+				end
 			end
 
 			-- Deduplicate same-name clients per buffer (prevents double diagnostics)
