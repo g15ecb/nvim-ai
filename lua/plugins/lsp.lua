@@ -21,7 +21,8 @@ return {
 					"gopls",
 					"ts_ls",
 					"clangd",
-					"zls"
+					"zls",
+					"jdtls",
 				},
 				automatic_installation = true,
 			})
