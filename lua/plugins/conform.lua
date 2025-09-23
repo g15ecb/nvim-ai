@@ -49,7 +49,7 @@ return {
       "<leader>F",
       function()
         local started = vim.loop.hrtime()
-        require("conform").format({ async = false, lsp_fallback = false, quiet = true }, function(err)
+        require("conform").format({ async = false, lsp_fallback = true, quiet = true }, function(err)
           if err then
             vim.notify("Format error: " .. err, vim.log.levels.ERROR, { title = "Conform" })
             return
