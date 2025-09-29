@@ -25,8 +25,22 @@ vim.keymap.set("n", "<leader>g", function()
 end, { desc = "Live Grep" })
 
 vim.keymap.set("n", "gl", function()
-	require('telescope.builtin').treesitter()
-end, { desc = "Live Grep" })
+  local builtin = require('telescope.builtin')
+  local bufnr = vim.api.nvim_get_current_buf()
+  local has_lsp = false
+
+  if vim.lsp.get_clients then
+    has_lsp = #vim.lsp.get_clients({ bufnr = bufnr }) > 0
+  elseif vim.lsp.get_active_clients then
+    has_lsp = #vim.lsp.get_active_clients({ bufnr = bufnr }) > 0
+  end
+
+  if has_lsp and builtin.lsp_document_symbols then
+    builtin.lsp_document_symbols()
+  else
+    builtin.treesitter()
+  end
+end, { desc = "Document Symbols" })
 
 --vim.keymap.set("n", "gl", ":Treesitter ", { desc = "Disable recording" })
 
