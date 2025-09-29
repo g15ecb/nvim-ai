@@ -16,7 +16,8 @@ return {
 			require("mason-lspconfig").setup({
 				ensure_installed = {
 					"lua_ls",
-					"pyright",
+					--"pyright",
+					"pyrefly",
 					"rust_analyzer",
 					--"gopls",
 					--"ts_ls",
