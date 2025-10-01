@@ -42,6 +42,28 @@ vim.keymap.set("n", "gl", function()
   end
 end, { desc = "Document Symbols" })
 
+vim.keymap.set("n", "gk", function()
+  local builtin = require('telescope.builtin')
+  local bufnr = vim.api.nvim_get_current_buf()
+  local has_lsp = false
+
+  if vim.lsp.get_clients then
+    has_lsp = #vim.lsp.get_clients({ bufnr = bufnr }) > 0
+  elseif vim.lsp.get_active_clients then
+    has_lsp = #vim.lsp.get_active_clients({ bufnr = bufnr }) > 0
+  end
+
+  if has_lsp and builtin.lsp_dynamic_workspace_symbols then
+    builtin.lsp_dynamic_workspace_symbols({
+      symbols = { "class", "struct", "interface", "type", "enum" },
+    })
+  elseif builtin.treesitter then
+    builtin.treesitter()
+  else
+    vim.notify("No LSP workspace symbols or Treesitter picker available", vim.log.levels.WARN)
+  end
+end, { desc = "Workspace Types" })
+
 --vim.keymap.set("n", "gl", ":Treesitter ", { desc = "Disable recording" })
 
 -- quick keymap search
