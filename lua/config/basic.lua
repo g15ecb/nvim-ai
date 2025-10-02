@@ -40,3 +40,14 @@ vim.api.nvim_create_autocmd({ "FileChangedShellPost" }, {
 	pattern = "*",
 	command = 'echohl WarningMsg | echo "File changed on disk. Buffer reloaded." | echohl None',
 })
+
+-- Keep OCaml and Gleam buffers on a 2-space indent regardless of ftplugin defaults
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "ocaml", "ocamlinterface", "gleam" },
+	callback = function()
+		vim.opt_local.expandtab = true
+		vim.opt_local.shiftwidth = 2
+		vim.opt_local.tabstop = 2
+		vim.opt_local.softtabstop = 2
+	end,
+})
