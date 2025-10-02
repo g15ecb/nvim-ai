@@ -86,6 +86,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "gr", function() require('glance').open('references') end,         "LSP: Peek References",        { nowait = true })
     map("n", "gi", function() require('glance').open('implementations') end,    "LSP: Peek Implementations",   { nowait = true })
     map("n", "gy", function() require('glance').open('type_definitions') end,   "LSP: Peek Type Definitions",  { nowait = true })
+    map("n", "gh", function() require('telescope.builtin').lsp_incoming_calls() end, "LSP: Incoming Calls")
     map("n", "gD", vim.lsp.buf.declaration,                                      "LSP: Goto Declaration",       { nowait = true })
 
     -- Info/actions
