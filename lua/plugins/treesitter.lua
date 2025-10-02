@@ -21,7 +21,8 @@ return {
 				"go",
 				"typst",
 				"zig",
-				"ocaml"
+				"ocaml",
+				"ocaml_interface"
 			},
 			highlight = {
 				enable = true,

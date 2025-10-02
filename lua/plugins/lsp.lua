@@ -61,6 +61,8 @@ return {
 				ts_ls = {},
 				-- Gleam LSP ships with the gleam compiler; install it via the system package manager.
 				gleam = {},
+				-- ocamllsp is distributed via opam; install manually with `opam install ocaml-lsp-server`.
+				ocamllsp = {},
 			}
 
 			for name, opts in pairs(servers) do
