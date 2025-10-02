@@ -39,8 +39,18 @@ return {
         stdin = true,
       },
     },
-    -- Disable format-on-save; use <leader>F to format on demand
-    format_on_save = false,
+    -- Only auto-format selected filetypes when saving
+    format_on_save = function(bufnr)
+      local ft = vim.bo[bufnr].filetype
+      local allow = {
+        ocaml = true,
+        ocamlinterface = true,
+      }
+      if allow[ft] then
+        return { lsp_fallback = true }
+      end
+      return false
+    end,
   },
   keys = {
     -- Note: <leader>f is already used for Telescope files in your config.
