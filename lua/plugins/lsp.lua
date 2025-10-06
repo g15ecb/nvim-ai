@@ -63,6 +63,8 @@ return {
 				gleam = {},
 				-- ocamllsp is distributed via opam; install manually with `opam install ocaml-lsp-server`.
 				ocamllsp = {},
+				-- Haskell Language Server is provided by ghcup or stack; install manually (e.g. `ghcup install hls`).
+				hls = {},
 			}
 
 			for name, opts in pairs(servers) do
