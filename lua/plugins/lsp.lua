@@ -55,7 +55,7 @@ return {
 						},
 					},
 				},
-				pyright = {},
+				--pyright = {},
 				rust_analyzer = {},
 				gopls = {},
 				ts_ls = {},
