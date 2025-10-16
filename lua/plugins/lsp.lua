@@ -42,6 +42,23 @@ return {
 
 			-- Keymaps are set globally on LspAttach in config/keymaps.lua
 
+			local util = require("lspconfig.util")
+			local mojo_root = util.root_pattern("mojo.project", ".git")
+			local deno_root = util.root_pattern("deno.json", "deno.jsonc", "deno.lock", "import_map.json", "deps.ts")
+			local node_root = util.root_pattern("package.json", "node_modules")
+			if not has_modern_lsp then
+				local configs = require("lspconfig.configs")
+				if not configs.mojo then
+					configs.mojo = {
+						default_config = {
+							cmd = { "mojo-lsp-server" },
+							filetypes = { "mojo" },
+							root_dir = mojo_root,
+						},
+					}
+				end
+			end
+
 			-- Server-specific setups
 			local servers = {
 				lua_ls = {
@@ -58,13 +75,43 @@ return {
 				--pyright = {},
 				rust_analyzer = {},
 				gopls = {},
-				ts_ls = {},
+				denols = {
+					root_dir = function(fname)
+						local root = deno_root(fname)
+						if root then
+							return root
+						end
+						if node_root(fname) then
+							return nil
+						end
+						-- Fall back to the buffer directory so single-file Deno scripts still attach.
+						return util.path.dirname(fname)
+					end,
+					filetypes = {
+						"typescript",
+						"typescriptreact",
+						"typescript.tsx",
+						"javascript",
+						"javascriptreact",
+						"javascript.jsx",
+					},
+					single_file_support = false,
+					init_options = {
+						lint = true,
+						unstable = false,
+					},
+				},
 				-- Gleam LSP ships with the gleam compiler; install it via the system package manager.
 				gleam = {},
 				-- ocamllsp is distributed via opam; install manually with `opam install ocaml-lsp-server`.
 				ocamllsp = {},
 				-- Haskell Language Server is provided by ghcup or stack; install manually (e.g. `ghcup install hls`).
 				hls = {},
+				mojo = {
+					cmd = { "mojo-lsp-server" },
+					filetypes = { "mojo" },
+					root_dir = mojo_root,
+				},
 			}
 
 			for name, opts in pairs(servers) do

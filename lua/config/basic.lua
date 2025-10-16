@@ -28,6 +28,12 @@ vim.o.cursorline = true
 --set colorcolumn=100
 vim.opt.signcolumn = "yes"
 
+vim.filetype.add({
+	extension = {
+		mojo = "mojo",
+	},
+})
+
 -- Automatically reload files when they change on disk
 vim.o.autoread = true
 vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained", "CursorHold", "CursorHoldI" }, {
@@ -41,9 +47,9 @@ vim.api.nvim_create_autocmd({ "FileChangedShellPost" }, {
 	command = 'echohl WarningMsg | echo "File changed on disk. Buffer reloaded." | echohl None',
 })
 
--- Keep OCaml and Gleam buffers on a 2-space indent regardless of ftplugin defaults
+-- Keep OCaml, Gleam, and Java buffers on a 2-space indent regardless of ftplugin defaults
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "ocaml", "ocamlinterface", "gleam" },
+	pattern = { "ocaml", "ocamlinterface", "gleam", "java" },
 	callback = function()
 		vim.opt_local.expandtab = true
 		vim.opt_local.shiftwidth = 2
