@@ -40,10 +40,7 @@ return {
     -- Only auto-format selected filetypes when saving
     format_on_save = function(bufnr)
       local ft = vim.bo[bufnr].filetype
-      local allow = {
-        ocaml = true,
-        ocamlinterface = true,
-      }
+      local allow = {}
       if allow[ft] then
         return { lsp_fallback = true }
       end
