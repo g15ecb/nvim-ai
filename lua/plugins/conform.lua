@@ -11,9 +11,7 @@ return {
       zsh = { "shfmt" },
       -- prefer prettierd when available, fallback to prettier
       javascript = { "prettierd", "prettier" },
-      typescript = { "prettierd", "prettier" },
       javascriptreact = { "prettierd", "prettier" },
-      typescriptreact = { "prettierd", "prettier" },
       json = { "prettierd", "prettier" },
       css = { "prettierd", "prettier" },
       scss = { "prettierd", "prettier" },
