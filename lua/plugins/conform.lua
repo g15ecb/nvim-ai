@@ -18,8 +18,8 @@ return {
       html = { "prettierd", "prettier" },
       -- For Markdown, force Prettier with width 100 and prose wrap
       markdown = { "prettier_md" },
-      -- Go: try gofumpt or goimports if present, fallback to gofmt
-      go = { "gofumpt", "goimports", "gofmt" },
+      -- Go: try goimports if present, fallback to gofmt
+      go = { "goimports", "gofmt" },
       rust = { "rustfmt" },
       toml = { "taplo" },
       yaml = { "prettierd", "prettier" },
