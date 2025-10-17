@@ -19,10 +19,6 @@ return {
         "prettier",
         "prettierd",
         "taplo",
-        -- Go/Rust formatters below are provided by language toolchains.
-        -- Mason can install gofumpt as an alternative to gofmt.
-        "gofumpt",
-        -- Note: rustfmt and gofmt come from rustup/go toolchains.
       },
       auto_update = false,
       run_on_start = true,
