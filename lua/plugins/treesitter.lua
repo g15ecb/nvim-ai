@@ -20,9 +20,6 @@ return {
 				"yaml",
 				"go",
 				"typst",
-				"zig",
-				"ocaml",
-				"ocaml_interface"
 			},
 			highlight = {
 				enable = true,

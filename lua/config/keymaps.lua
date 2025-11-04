@@ -1,3 +1,67 @@
+local function get_lsp_clients(bufnr)
+  if vim.lsp.get_clients then
+    return vim.lsp.get_clients({ bufnr = bufnr })
+  elseif vim.lsp.get_active_clients then
+    return vim.lsp.get_active_clients({ bufnr = bufnr })
+  end
+  return {}
+end
+
+local function client_supports(client, method, capability)
+  if client.supports_method then
+    return client:supports_method(method)
+  end
+  if client.server_capabilities then
+    return client.server_capabilities[capability]
+  end
+  return false
+end
+
+local function format_with_lsp(range, config)
+  config = config or {}
+  local bufnr = config.bufnr or vim.api.nvim_get_current_buf()
+  local method = range and "textDocument/rangeFormatting" or "textDocument/formatting"
+  local capability = range and "documentRangeFormattingProvider" or "documentFormattingProvider"
+  local clients = get_lsp_clients(bufnr)
+  local supported = {}
+
+  for _, client in ipairs(clients) do
+    if client_supports(client, method, capability) then
+      table.insert(supported, client)
+    end
+  end
+
+  if #supported == 0 then
+    if not config.silent then
+      local scope = range and "selection" or "buffer"
+      vim.notify(
+        ("No LSP client supports %s formatting"):format(scope),
+        vim.log.levels.WARN,
+        { title = "LSP Format" }
+      )
+    end
+    return
+  end
+
+  local format_opts = { async = false, bufnr = bufnr }
+  if range then
+    format_opts.range = range
+  end
+
+  local hrtime = (vim.uv or vim.loop).hrtime
+  local started = hrtime and hrtime() or nil
+  local ok, err = pcall(vim.lsp.buf.format, format_opts)
+  if not ok then
+    vim.notify("Formatting failed: " .. err, vim.log.levels.ERROR, { title = "LSP Format" })
+    return
+  end
+
+  if started and not config.silent then
+    local elapsed = math.floor((hrtime() - started) / 1e6)
+    vim.notify(("Formatted with %s in %dms"):format(supported[1].name or "LSP", elapsed), vim.log.levels.INFO, { title = "LSP Format" })
+  end
+end
+
 -- basics
 vim.keymap.set("n", "<leader>w", ":w<CR>", { desc = "Save" })
 vim.keymap.set("n", "<leader>o", ":only<CR>", { desc = "Other window" })
@@ -23,6 +87,32 @@ end, { desc = "Project Files" })
 vim.keymap.set("n", "<leader>g", function()
 	require('telescope.builtin').live_grep()
 end, { desc = "Live Grep" })
+
+vim.keymap.set({ "n", "v" }, "<leader>F", function()
+  local mode = vim.fn.mode()
+  local range
+
+  if mode ~= "n" then
+    local bufnr = vim.api.nvim_get_current_buf()
+    local start_pos = vim.api.nvim_buf_get_mark(bufnr, "<")
+    local end_pos = vim.api.nvim_buf_get_mark(bufnr, ">")
+
+    range = {
+      start = { line = start_pos[1], character = start_pos[2] },
+      ["end"] = { line = end_pos[1], character = end_pos[2] },
+    }
+
+    if range.start.line > range["end"].line
+      or (range.start.line == range["end"].line and range.start.character > range["end"].character)
+    then
+      range.start, range["end"] = range["end"], range.start
+    end
+
+    vim.cmd("normal! <Esc>")
+  end
+
+  format_with_lsp(range)
+end, { desc = "Format buffer/selection (LSP)" })
 
 vim.keymap.set("n", "gl", function()
   local builtin = require('telescope.builtin')
@@ -100,6 +190,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "<leader>e", vim.diagnostic.open_float, "LSP: Line Diagnostics")
 
     -- Formatting
-    map("n", "<leader>lf", function() vim.lsp.buf.format({ async = true }) end, "LSP: Format Buffer")
+    map("n", "<leader>lf", function() format_with_lsp() end, "LSP: Format Buffer")
+  end,
+})
+
+local format_on_save = vim.api.nvim_create_augroup("LspFormatOnSave", { clear = true })
+vim.api.nvim_create_autocmd("BufWritePre", {
+  group = format_on_save,
+  pattern = { "*.rs" },
+  callback = function(args)
+    format_with_lsp(nil, { bufnr = args.buf, silent = true })
   end,
 })

@@ -12,13 +12,7 @@ return {
     dependencies = { "williamboman/mason.nvim" },
     opts = {
       ensure_installed = {
-        -- formatters used by conform.nvim
-        "stylua",
-        "black",
-        "shfmt",
-        "prettier",
-        "prettierd",
-        "taplo",
+        -- managed tools can be listed here; LSP handles formatting now
       },
       auto_update = false,
       run_on_start = true,
@@ -27,4 +21,3 @@ return {
     },
   },
 }
-

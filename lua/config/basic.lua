@@ -31,23 +31,22 @@ vim.opt.signcolumn = "yes"
 -- Automatically reload files when they change on disk
 vim.o.autoread = true
 vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained", "CursorHold", "CursorHoldI" }, {
-	pattern = "*",
-	command = "if mode() != 'c' | checktime | endif",
+  pattern = "*",
+  command = "if mode() != 'c' | checktime | endif",
 })
 
 -- Optional: Add a notification when a file is reloaded
 vim.api.nvim_create_autocmd({ "FileChangedShellPost" }, {
-	pattern = "*",
-	command = 'echohl WarningMsg | echo "File changed on disk. Buffer reloaded." | echohl None',
+  pattern = "*",
+  command = 'echohl WarningMsg | echo "File changed on disk. Buffer reloaded." | echohl None',
 })
 
--- Keep OCaml and Java buffers on a 2-space indent regardless of ftplugin defaults
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "ocaml", "ocamlinterface", "java" },
-	callback = function()
-		vim.opt_local.expandtab = true
-		vim.opt_local.shiftwidth = 2
-		vim.opt_local.tabstop = 2
-		vim.opt_local.softtabstop = 2
-	end,
+  pattern = { "java" },
+  callback = function()
+    vim.opt_local.expandtab = true
+    vim.opt_local.shiftwidth = 2
+    vim.opt_local.tabstop = 2
+    vim.opt_local.softtabstop = 2
+  end,
 })
