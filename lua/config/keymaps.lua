@@ -71,6 +71,10 @@ vim.keymap.set("n", "<C-k>", ":wincmd k<CR>", { desc = "Move up" })
 vim.keymap.set("n", "q", "<Nop>", { desc = "Disable recording" })
 
 -- telescope
+vim.keymap.set("n", "<leader>e", function()
+  require("mini.files").open(vim.api.nvim_buf_get_name(0), true)
+end, { desc = "File Explorer" })
+
 vim.keymap.set("n", "<leader>b", function()
 	require('telescope.builtin').buffers()
 end, { desc = "Show Buffers" })
@@ -187,7 +191,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- Diagnostics
     map("n", "[d", vim.diagnostic.goto_prev,        "LSP: Prev Diagnostic")
     map("n", "]d", vim.diagnostic.goto_next,        "LSP: Next Diagnostic")
-    map("n", "<leader>e", vim.diagnostic.open_float, "LSP: Line Diagnostics")
+    map("n", "<leader>xd", vim.diagnostic.open_float, "LSP: Line Diagnostics")
 
     -- Formatting
     map("n", "<leader>lf", function() format_with_lsp() end, "LSP: Format Buffer")
