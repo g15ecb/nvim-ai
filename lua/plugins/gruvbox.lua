@@ -2,9 +2,9 @@
 
 return {
   "ellisonleao/gruvbox.nvim",
+  lazy = false,
   priority = 1000,
   config = function()
-    vim.o.termguicolors = true
     require("gruvbox").setup({
       -- you can set contrast to "hard"/"soft"/"medium" here, but not needed for #191919
     })
