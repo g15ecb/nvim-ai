@@ -31,15 +31,6 @@ return {
         and type(vim.lsp.enable) == "function"
       local lspconfig = has_modern_lsp and nil or require("lspconfig")
       local capabilities = require("cmp_nvim_lsp").default_capabilities()
-      -- Keep current completion engine without adding a snippet plugin
-      -- by disabling LSP snippet completion items.
-      if capabilities
-        and capabilities.textDocument
-        and capabilities.textDocument.completion
-        and capabilities.textDocument.completion.completionItem
-      then
-        capabilities.textDocument.completion.completionItem.snippetSupport = false
-      end
 
       -- Keymaps are set globally on LspAttach in config/keymaps.lua
 

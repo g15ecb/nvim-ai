@@ -11,34 +11,31 @@
 vim.g.mapleader = ";"
 vim.g.maplocalleader = ";"
 --vim.g.maplocalleader = "\\"
-vim.bo.ts = 2
-vim.bo.sw = 2
-vim.bo.et = true
-vim.bo.syntax = "true"
-vim.bo.ai = true
-vim.bo.cindent = true
-vim.wo.number = true
-vim.o.hidden = true
-vim.o.termguicolors = true
-vim.o.background = "dark"
-vim.o.cursorline = true
---set directory^=$HOME/swap
---highlight clear CursorLine
---highlight clear SignColumn " make the gutter same colour as lines
---set colorcolumn=100
-vim.opt.signcolumn = "yes"
+
+-- Set global options
+local opt = vim.opt
+opt.tabstop = 2
+opt.shiftwidth = 2
+opt.expandtab = true
+opt.autoindent = true
+opt.cindent = true
+opt.number = true
+opt.hidden = true
+opt.termguicolors = true
+opt.background = "dark"
+opt.cursorline = true
+opt.signcolumn = "yes"
+opt.syntax = "on"
 
 -- Automatically reload files when they change on disk
-vim.o.autoread = true
+opt.autoread = true
 vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained", "CursorHold", "CursorHoldI" }, {
   pattern = "*",
-  command = "if mode() != 'c' | checktime | endif",
-})
-
--- Optional: Add a notification when a file is reloaded
-vim.api.nvim_create_autocmd({ "FileChangedShellPost" }, {
-  pattern = "*",
-  command = 'echohl WarningMsg | echo "File changed on disk. Buffer reloaded." | echohl None',
+  callback = function()
+    if vim.fn.mode() ~= "c" then
+      vim.cmd("checktime")
+    end
+  end,
 })
 
 vim.api.nvim_create_autocmd("FileType", {
