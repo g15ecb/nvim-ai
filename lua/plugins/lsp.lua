@@ -20,7 +20,6 @@ return {
           "pyrefly",
           "rust_analyzer",
           "clangd",
-          "jdtls",
         },
         automatic_installation = true,
       })
@@ -49,46 +48,6 @@ return {
         },
         --pyright = {},
         rust_analyzer = {},
-        jdtls = {
-          cmd = {
-            "jdtls",
-            "-Xms1g",
-            "-Xmx8g",
-            "-XX:+UseG1GC",
-            "-XX:+UseStringDeduplication",
-          },
-          settings = {
-            java = {
-              signatureHelp = { enabled = true },
-              contentProvider = { preferred = "fernflower" },
-              completion = {
-                favoriteStaticMembers = {},
-                filteredTypes = {},
-              },
-              configuration = {
-                updateBuildConfiguration = "automatic",
-              },
-              import = {
-                exclusions = {
-                  "**/node_modules/**",
-                  "**/.metadata/**",
-                  "**/archetype-resources/**",
-                  "**/target/**",
-                  "**/build/**",
-                  "**/.gradle/**",
-                  "**/bin/**",
-                },
-              },
-              maven = {
-                downloadSources = false,
-                updateSnapshots = false,
-              },
-              autobuild = {
-                enabled = false,
-              },
-            },
-          },
-        },
       }
 
       for name, opts in pairs(servers) do
