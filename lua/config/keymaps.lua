@@ -96,6 +96,12 @@ vim.keymap.set("n", "<leader>g", function()
   require("telescope.builtin").live_grep()
 end, { desc = "Live Grep" })
 
+vim.keymap.set("n", "<leader>h", function()
+  require("telescope.builtin").grep_string({
+    search = vim.fn.expand("<cword>"),
+  })
+end)
+
 vim.keymap.set({ "n", "v" }, "<leader>F", function()
   local mode = vim.fn.mode()
   local range

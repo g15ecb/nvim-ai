@@ -18,6 +18,7 @@ return {
           "lua_ls",
           --"pyright",
           "pyrefly",
+          "ruff",
           "rust_analyzer",
           "clangd",
         },
@@ -47,6 +48,7 @@ return {
           },
         },
         --pyright = {},
+        ruff = {},
         rust_analyzer = {},
       }
 
