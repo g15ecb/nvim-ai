@@ -21,14 +21,16 @@ return {
           "ruff",
           "rust_analyzer",
           "clangd",
+          "zls",
+          "ts_ls",
         },
         automatic_installation = true,
       })
 
       -- Prefer the native vim.lsp.config workflow on Nvim 0.11+
       local has_modern_lsp = type(vim.lsp) == "table"
-        and type(vim.lsp.config) == "table"
-        and type(vim.lsp.enable) == "function"
+          and type(vim.lsp.config) == "table"
+          and type(vim.lsp.enable) == "function"
       local lspconfig = has_modern_lsp and nil or require("lspconfig")
       local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
@@ -70,12 +72,14 @@ return {
         group = vim.api.nvim_create_augroup("LspDedupe", { clear = true }),
         callback = function(args)
           local new_client = vim.lsp.get_client_by_id(args.data.client_id)
-          if not new_client then return end
+          if not new_client then
+            return
+          end
           local bufnr = args.buf
           local root = (new_client.config and new_client.config.root_dir) or ""
           local same = {}
           local clients = (vim.lsp.get_clients and vim.lsp.get_clients({ bufnr = bufnr }))
-            or vim.lsp.get_active_clients({ bufnr = bufnr })
+              or vim.lsp.get_active_clients({ bufnr = bufnr })
           for _, c in ipairs(clients or {}) do
             if c.id ~= new_client.id and c.name == new_client.name then
               local croot = (c.config and c.config.root_dir) or ""
@@ -105,9 +109,9 @@ return {
         signs = {
           text = {
             [vim.diagnostic.severity.ERROR] = " ",
-            [vim.diagnostic.severity.WARN]  = " ",
-            [vim.diagnostic.severity.HINT]  = " ",
-            [vim.diagnostic.severity.INFO]  = " ",
+            [vim.diagnostic.severity.WARN] = " ",
+            [vim.diagnostic.severity.HINT] = " ",
+            [vim.diagnostic.severity.INFO] = " ",
           },
         },
         underline = true,
@@ -116,10 +120,7 @@ return {
 
       local handlers = vim.lsp.handlers
       handlers["textDocument/hover"] = vim.lsp.with(handlers.hover, { border = "rounded" })
-      handlers["textDocument/signatureHelp"] = vim.lsp.with(
-        handlers.signature_help,
-        { border = "rounded" }
-      )
+      handlers["textDocument/signatureHelp"] = vim.lsp.with(handlers.signature_help, { border = "rounded" })
     end,
   },
 }
