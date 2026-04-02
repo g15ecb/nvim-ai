@@ -16,13 +16,7 @@ return {
       require("mason-lspconfig").setup({
         ensure_installed = {
           "lua_ls",
-          --"pyright",
-          "pyrefly",
-          "ruff",
           "rust_analyzer",
-          "clangd",
-          "zls",
-          "ts_ls",
         },
         automatic_installation = true,
       })
@@ -52,6 +46,7 @@ return {
         --pyright = {},
         ruff = {},
         rust_analyzer = {},
+        ts_ls = {},
       }
 
       for name, opts in pairs(servers) do
