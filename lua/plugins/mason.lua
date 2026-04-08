@@ -12,7 +12,8 @@ return {
     dependencies = { "williamboman/mason.nvim" },
     opts = {
       ensure_installed = {
-        -- managed tools can be listed here; LSP handles formatting now
+        "jdtls",
+        "lombok-nightly",
       },
       auto_update = false,
       run_on_start = true,
