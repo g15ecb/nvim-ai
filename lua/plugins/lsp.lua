@@ -17,6 +17,7 @@ return {
           "lua_ls",
           "rust_analyzer",
           "clangd",
+          "ts_ls",
         },
         automatic_installation = true,
       })
