@@ -4,7 +4,6 @@ return {
     dependencies = {
       "williamboman/mason.nvim",
       "williamboman/mason-lspconfig.nvim",
-      "hrsh7th/cmp-nvim-lsp",
       { "folke/lazydev.nvim", ft = "lua", opts = {} },
     },
     config = function()
@@ -27,7 +26,7 @@ return {
           and type(vim.lsp.config) == "table"
           and type(vim.lsp.enable) == "function"
       local lspconfig = has_modern_lsp and nil or require("lspconfig")
-      local capabilities = require("cmp_nvim_lsp").default_capabilities()
+      local capabilities = require("blink.cmp").get_lsp_capabilities()
 
       -- Keymaps are set globally on LspAttach in config/keymaps.lua
 
