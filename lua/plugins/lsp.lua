@@ -114,9 +114,6 @@ return {
         update_in_insert = false,
       })
 
-      local handlers = vim.lsp.handlers
-      handlers["textDocument/hover"] = vim.lsp.with(handlers.hover, { border = "rounded" })
-      handlers["textDocument/signatureHelp"] = vim.lsp.with(handlers.signature_help, { border = "rounded" })
     end,
   },
 }
