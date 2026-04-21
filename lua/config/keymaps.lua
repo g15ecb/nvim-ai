@@ -66,6 +66,15 @@ local function format_with_lsp(range, config)
   end
 end
 
+-- noice hover doc scrolling
+vim.keymap.set("n", "<C-f>", function()
+  if not require("noice.lsp").scroll(4) then return "<C-f>" end
+end, { silent = true, expr = true, desc = "Scroll hover doc down" })
+
+vim.keymap.set("n", "<C-b>", function()
+  if not require("noice.lsp").scroll(-4) then return "<C-b>" end
+end, { silent = true, expr = true, desc = "Scroll hover doc up" })
+
 -- basics
 vim.keymap.set("n", "<leader>w", ":w<CR>", { desc = "Save" })
 vim.keymap.set("n", "<leader>o", ":only<CR>", { desc = "Other window" })
