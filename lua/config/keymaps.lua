@@ -66,6 +66,16 @@ local function format_with_lsp(range, config)
   end
 end
 
+local function code_action_with_preview()
+  local ok, actions_preview = pcall(require, "actions-preview")
+  if ok then
+    actions_preview.code_actions()
+    return
+  end
+
+  vim.lsp.buf.code_action()
+end
+
 -- noice hover doc scrolling
 vim.keymap.set("n", "<C-f>", function()
   if not require("noice.lsp").scroll(4) then return "<C-f>" end
@@ -216,7 +226,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- Info/actions
     map("n", "H", vim.lsp.buf.hover, "LSP: Hover")
     map("n", "<leader>rn", vim.lsp.buf.rename, "LSP: Rename Symbol")
-    map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "LSP: Code Action")
+    map({ "n", "v" }, "<leader>ca", code_action_with_preview, "LSP: Code Action")
 
     -- Diagnostics
     map("n", "[d", vim.diagnostic.goto_prev, "LSP: Prev Diagnostic")
