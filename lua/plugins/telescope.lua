@@ -54,7 +54,7 @@ return {
 		local builtin_maker = previewers.buffer_previewer_maker
 		local function bigfile_maker(filepath, bufnr, _opts)
 			filepath = vim.fn.expand(filepath)
-			vim.loop.fs_stat(filepath, function(_, stat)
+			vim.uv.fs_stat(filepath, function(_, stat)
 				if not stat or stat.size > 100 * 1024 then
 					return -- no preview for files >100KB
 				else

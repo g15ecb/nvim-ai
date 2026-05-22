@@ -5,12 +5,7 @@ return {
   opts = function()
     local function lsp_status()
       local buf = vim.api.nvim_get_current_buf()
-      local clients = {}
-      if vim.lsp.get_clients then
-        clients = vim.lsp.get_clients({ bufnr = buf })
-      else
-        clients = vim.lsp.get_active_clients({ bufnr = buf })
-      end
+      local clients = vim.lsp.get_clients({ bufnr = buf })
       if #clients == 0 then return '' end
       local uniq = {}
       local order = {}
