@@ -229,8 +229,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map({ "n", "v" }, "<leader>ca", code_action_with_preview, "LSP: Code Action")
 
     -- Diagnostics
-    map("n", "[d", vim.diagnostic.goto_prev, "LSP: Prev Diagnostic")
-    map("n", "]d", vim.diagnostic.goto_next, "LSP: Next Diagnostic")
+    map("n", "[d", function()
+      vim.diagnostic.jump({ count = -1 })
+    end, "LSP: Prev Diagnostic")
+    map("n", "]d", function()
+      vim.diagnostic.jump({ count = 1 })
+    end, "LSP: Next Diagnostic")
     map("n", "<leader>xd", vim.diagnostic.open_float, "LSP: Line Diagnostics")
 
     -- Formatting
