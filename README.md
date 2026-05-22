@@ -1,7 +1,5 @@
-Use a font like Jetbrains Mono with Nerd Font patch. Clone into `~/.config/nvim`.
+Use a font like JetBrains Mono with Nerd Font patch. Clone into `~/.config/nvim`.
 
-For the Rust test you need to install `cargo-nextest`.
+For Rust tests, install `cargo-nextest`.
 
-Java support uses `mfussenegger/nvim-jdtls` and installs `jdtls` through Mason. Keep a local Java 21 runtime on your `PATH`; the Java LSP only auto-starts inside detected Maven/Gradle/git-backed projects, and formatting stays on `google-java-format`.
-
-For Github Copilot, if you change users then delete `~/.config/github-copilot/` and go through auth again.
+Formatting is handled by attached LSP clients. The configured language server baseline is Lua, Rust, C/C++, TypeScript/JavaScript, and Python/Ruff.

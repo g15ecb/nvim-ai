@@ -10,28 +10,20 @@ return {
       if vim.g.__lsp_setup_done then
         return
       end
-      -- mason: manage external LSP servers
-      require("mason").setup()
+
       require("mason-lspconfig").setup({
         ensure_installed = {
           "lua_ls",
           "rust_analyzer",
           "clangd",
           "ts_ls",
+          "ruff",
         },
         automatic_installation = true,
       })
 
-      -- Prefer the native vim.lsp.config workflow on Nvim 0.11+
-      local has_modern_lsp = type(vim.lsp) == "table"
-          and type(vim.lsp.config) == "table"
-          and type(vim.lsp.enable) == "function"
-      local lspconfig = has_modern_lsp and nil or require("lspconfig")
       local capabilities = require("blink.cmp").get_lsp_capabilities()
 
-      -- Keymaps are set globally on LspAttach in config/keymaps.lua
-
-      -- Server-specific setups
       local servers = {
         lua_ls = {
           settings = {
@@ -44,23 +36,18 @@ return {
             },
           },
         },
-        --pyright = {},
         ruff = {},
         rust_analyzer = {},
         ts_ls = {},
+        clangd = {},
       }
 
       for name, opts in pairs(servers) do
         local server_opts = vim.tbl_deep_extend("force", {}, opts or {}, {
           capabilities = capabilities,
         })
-        -- on_attach handled globally via LspAttach autocmd
-        if has_modern_lsp then
-          vim.lsp.config(name, server_opts)
-          vim.lsp.enable(name)
-        else
-          lspconfig[name].setup(server_opts)
-        end
+        vim.lsp.config(name, server_opts)
+        vim.lsp.enable(name)
       end
 
       -- Deduplicate same-name clients per buffer (prevents double diagnostics)
@@ -74,8 +61,7 @@ return {
           local bufnr = args.buf
           local root = (new_client.config and new_client.config.root_dir) or ""
           local same = {}
-          local clients = (vim.lsp.get_clients and vim.lsp.get_clients({ bufnr = bufnr }))
-              or vim.lsp.get_active_clients({ bufnr = bufnr })
+          local clients = vim.lsp.get_clients({ bufnr = bufnr })
           for _, c in ipairs(clients or {}) do
             if c.id ~= new_client.id and c.name == new_client.name then
               local croot = (c.config and c.config.root_dir) or ""
@@ -113,7 +99,6 @@ return {
         underline = true,
         update_in_insert = false,
       })
-
     end,
   },
 }

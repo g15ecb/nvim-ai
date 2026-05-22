@@ -1,7 +1,7 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-This repository is a Lua-based Neovim configuration. `init.lua` is the entry point and loads `lua/config/basic.lua`, `lua/config/lazy.lua`, and `lua/config/keymaps.lua` in that order. Keep load-order-sensitive settings in `lua/config/`, especially `mapleader` and bootstrap logic. Put plugin specs in `lua/plugins/*.lua`, one plugin or closely related plugin group per file. Version pins live in `lazy-lock.json`.
+This repository is a Lua-based Neovim configuration. `init.lua` is the entry point and loads `lua/config/basic.lua`, `lua/config/lazy.lua`, `lua/config/keymaps.lua`, and compatibility shims in that order. Keep load-order-sensitive settings in `lua/config/`, especially `mapleader` and bootstrap logic. Put plugin specs in `lua/plugins/*.lua`, one plugin or closely related plugin group per file. Version pins live in `lazy-lock.json`.
 
 ## Build, Test, and Development Commands
 There is no build step; start Neovim to exercise the config.
@@ -23,4 +23,4 @@ This repo does not include a formal automated test suite or coverage target. Val
 Recent history uses short, imperative subjects such as `hover doc keybinding` and occasional Conventional Commit prefixes like `feat: replace nvim-cmp with blink.cmp`. Follow that pattern: concise subject line, optional scope/prefix when useful, and one logical change per commit. Pull requests should explain the user-visible behavior change, list any required tools or migration steps, and include screenshots or terminal snippets when UI behavior changes.
 
 ## Configuration Tips
-Use a Nerd Font-patched font such as JetBrains Mono for icon support. For GitHub Copilot account changes, remove `~/.config/github-copilot/` and re-authenticate.
+Use a Nerd Font-patched font such as JetBrains Mono for icon support. Formatting is handled by attached LSP clients.

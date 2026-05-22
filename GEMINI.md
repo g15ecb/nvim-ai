@@ -1,79 +1,34 @@
 # Neovim Configuration
 
-This project is a Neovim configuration written in Lua. It uses `lazy.nvim` for plugin management and is structured to be modular and easy to maintain.
+This project is a modular Lua Neovim configuration using `lazy.nvim`.
 
 ## Project Overview
 
-The configuration is centered around modern Neovim features, with a strong emphasis on LSP (Language Server Protocol) integration, autocompletion, and efficient navigation.
+- **Plugin manager:** `lazy.nvim`, configured in `lua/config/lazy.lua`.
+- **Entry point:** `init.lua`, which loads basic settings, lazy.nvim, keymaps, and compatibility shims.
+- **Core config:**
+  - `lua/config/basic.lua`: editor options and load-order-sensitive globals.
+  - `lua/config/keymaps.lua`: global keymaps and LSP buffer-local mappings.
+  - `lua/config/treesitter_compat.lua`: Neovim 0.12 Treesitter compatibility shim.
 
-- **Plugin Manager:** [lazy.nvim](https://github.com/folke/lazy.nvim) is used for declaratively managing plugins. The configuration is located in `lua/config/lazy.lua`, and it loads plugin specifications from the `lua/plugins/` directory.
-- **Entry Point:** `init.lua` is the main entry point, responsible for loading basic settings, keymaps, and bootstrapping the plugin manager.
-- **Core Configuration:**
-    - `lua/config/basic.lua`: Contains fundamental editor settings (e.g., indentation, line numbers, colors).
-    - `lua/config/keymaps.lua`: Defines global and plugin-specific keybindings, including extensive LSP mappings.
-- **Key Plugins:**
-    - **LSP & Tooling:**
-        - `neovim/nvim-lspconfig` and `williamboman/mason.nvim`: For managing and configuring LSP servers.
-        - **Installed LSPs:** `lua_ls`, `pyrefly`, `rust_analyzer`, `clangd`, `jdtls`.
-    - **Completion:**
-        - `hrsh7th/nvim-cmp`: Provides autocompletion, sourced from the LSP and buffer contents.
-    - **Fuzzy Finding & UI:**
-        - `nvim-telescope/telescope.nvim`: Used for finding files, searching text (`live_grep`), and navigating buffers. It is optimized with `telescope-fzf-native.nvim`.
-        - `nvim-treesitter/nvim-treesitter`: For robust syntax highlighting and indentation.
-    - **User Experience:**
-        - `gruvbox.nvim`: The primary colorscheme.
-        - `lualine.nvim`: A feature-rich status line.
-        - `glance.nvim`: Provides a modal window for LSP actions like "peek definition" and "peek references".
-        - `trouble.nvim`: A pretty list for diagnostics.
+## Key Plugins
 
-## Building and Running
+- **LSP/tooling:** `nvim-lspconfig`, `mason.nvim`, `mason-lspconfig.nvim`
+- **Configured LSPs:** `lua_ls`, `ruff`, `rust_analyzer`, `clangd`, `ts_ls`
+- **Completion:** `blink.cmp`
+- **Search/navigation:** `telescope.nvim` with `telescope-fzf-native.nvim`
+- **Syntax:** `nvim-treesitter`
+- **UI:** `gruvbox.nvim`, `lualine.nvim`, `gitsigns.nvim`, `mini.nvim`
 
-There is no traditional "build" process for this project.
+LSP navigation and diagnostics use Telescope pickers. Formatting is handled only by attached LSP clients through `vim.lsp.buf.format`.
 
-1.  **Installation:**
-    - Clone this repository into `~/.config/nvim`.
-    - Launch Neovim (`nvim`). `lazy.nvim` will automatically bootstrap itself and install all the plugins specified in the configuration and locked in `lazy-lock.json`.
+## Running
 
-2.  **Running:**
-    - Simply start Neovim by running `nvim` in your terminal.
-
-3.  **Managing Plugins:**
-    - **Update:** Run `:Lazy update` inside Neovim to update all plugins to their latest versions.
-    - **View Status:** Run `:Lazy` to open the `lazy.nvim` interface to view the status of your plugins.
+There is no build step. Start Neovim with `nvim`. Manage plugins with `:Lazy`, `:Lazy update`, and `:Lazy sync`.
 
 ## Development Conventions
 
-The configuration is designed to be easily extensible.
-
--   **Adding a New Plugin:**
-    1.  Find the plugin on GitHub.
-    2.  Create a new file in the `lua/plugins/` directory (e.g., `lua/plugins/new-plugin.lua`).
-    3.  Add the plugin's specification to the file. For example:
-        ```lua
-        return {
-          "author/new-plugin.nvim",
-          -- Optional: specify a version or branch
-          version = "1.0.0",
-          -- Optional: add dependencies
-          dependencies = { "nvim-lua/plenary.nvim" },
-          -- Optional: configure the plugin
-          config = function()
-            require("new-plugin").setup({
-              -- configuration options
-            })
-          end,
-        }
-        ```
-    4.  Restart Neovim. `lazy.nvim` will automatically install the new plugin.
-
--   **Modifying Keymaps:**
-    - Edit `lua/config/keymaps.lua` to change or add keybindings. LSP-specific keymaps are defined within an `LspAttach` autocommand to ensure they are only active in buffers with an active LSP client.
-
--   **Adding a New Language Server (LSP):**
-    1.  Open `lua/plugins/lsp.lua`.
-    2.  Add the desired LSP server name from `mason.nvim` to the `ensure_installed` table within the `mason-lspconfig` setup.
-    3.  If the server requires custom settings, add a new entry to the `servers` table in the same file.
-
--   **Adding Treesitter Parser:**
-    1.  Open `lua/plugins/treesitter.lua`.
-    2.  Add the language parser name to the `ensure_installed` table.
+- Add plugins as new files in `lua/plugins/`.
+- Add LSP servers in `lua/plugins/lsp.lua`, in both `ensure_installed` and the `servers` table.
+- Add Treesitter parsers in `lua/plugins/treesitter.lua`.
+- Keep LSP-specific keymaps in the `LspAttach` autocommand in `lua/config/keymaps.lua`.

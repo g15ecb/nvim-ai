@@ -8,7 +8,6 @@ return {
         "lua",
         "vim",
         "vimdoc",
-        "java",
         "javascript",
         "python",
         "rust",
