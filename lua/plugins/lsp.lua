@@ -18,6 +18,7 @@ return {
           "clangd",
           "ts_ls",
           "ruff",
+          "gopls",
         },
         automatic_installation = true,
       })
@@ -40,6 +41,7 @@ return {
         rust_analyzer = {},
         ts_ls = {},
         clangd = {},
+        gopls = {},
       }
 
       for name, opts in pairs(servers) do
