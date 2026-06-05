@@ -9,57 +9,67 @@ vim.keymap.set("n", "<C-k>", ":wincmd k<CR>", { desc = "Move up" })
 vim.keymap.set("n", "q", "<Nop>", { desc = "Disable recording" })
 
 -- Files and search
-vim.keymap.set("n", "<leader>e", function()
+vim.keymap.set("n", "<leader>e", function ()
   require("mini.files").open(vim.api.nvim_buf_get_name(0), true)
-end, { desc = "File explorer" })
+end, { desc = "File explorer" }
+)
 
-vim.keymap.set("n", "<leader>b", function()
+vim.keymap.set("n", "<leader>b", function ()
   require("telescope.builtin").buffers()
-end, { desc = "Buffers" })
+end, { desc = "Buffers" }
+)
 
-vim.keymap.set("n", "<leader>f", function()
+vim.keymap.set("n", "<leader>f", function ()
   local builtin = require("telescope.builtin")
   local ok = pcall(builtin.git_files, { show_untracked = true })
   if not ok then
     builtin.find_files()
   end
-end, { desc = "Project files" })
+end, { desc = "Project files" }
+)
 
-vim.keymap.set("n", "<leader>g", function()
+vim.keymap.set("n", "<leader>g", function ()
   require("telescope.builtin").live_grep()
-end, { desc = "Live grep" })
+end, { desc = "Live grep" }
+)
 
-vim.keymap.set("n", "<leader>h", function()
+vim.keymap.set("n", "<leader>h", function ()
   require("telescope.builtin").grep_string({ search = vim.fn.expand("<cword>") })
-end, { desc = "Grep word" })
+end, { desc = "Grep word" }
+)
 
-vim.keymap.set("n", "<leader>?", function()
+vim.keymap.set("n", "<leader>?", function ()
   require("telescope.builtin").keymaps()
-end, { desc = "Search keymaps" })
+end, { desc = "Search keymaps" }
+)
 
 -- Symbols
-vim.keymap.set("n", "gl", function()
+vim.keymap.set("n", "gl", function ()
   require("telescope.builtin").lsp_document_symbols()
-end, { desc = "Document symbols" })
+end, { desc = "Document symbols" }
+)
 
-vim.keymap.set("n", "gk", function()
+vim.keymap.set("n", "gk", function ()
   require("telescope.builtin").lsp_dynamic_workspace_symbols({
-    symbols = { "class", "struct", "interface", "type", "enum" },
+    symbols = { "class", "struct", "interface", "type", "enum" }
   })
-end, { desc = "Workspace types" })
+end, { desc = "Workspace types" }
+)
 
 -- Formatting
-vim.keymap.set("n", "<leader>F", function()
+vim.keymap.set("n", "<leader>F", function ()
   lsp_format.format()
-end, { desc = "Format buffer" })
+end, { desc = "Format buffer" }
+)
 
-vim.keymap.set("v", "<leader>F", function()
+vim.keymap.set("v", "<leader>F", function ()
   lsp_format.format_range()
-end, { desc = "Format selection" })
+end, { desc = "Format selection" }
+)
 
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("LspKeymaps", { clear = true }),
-  callback = function(args)
+  callback = function (args)
     local bufnr = args.buf
     local function map(mode, lhs, rhs, desc, opts)
       local options = vim.tbl_extend("force", { buffer = bufnr, desc = desc }, opts or {})
@@ -77,28 +87,32 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "<leader>rn", vim.lsp.buf.rename, "LSP: Rename")
     map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "LSP: Code action")
 
-    map("n", "[d", function()
+    map("n", "[d", function ()
       vim.diagnostic.jump({ count = -1 })
-    end, "LSP: Previous diagnostic")
-    map("n", "]d", function()
+    end, "LSP: Previous diagnostic"
+    )
+    map("n", "]d", function ()
       vim.diagnostic.jump({ count = 1 })
-    end, "LSP: Next diagnostic")
+    end, "LSP: Next diagnostic"
+    )
     map("n", "<leader>xl", vim.diagnostic.open_float, "LSP: Line diagnostics")
-    map("n", "<leader>xd", function()
+    map("n", "<leader>xd", function ()
       require("telescope.builtin").diagnostics({ bufnr = 0 })
-    end, "LSP: Document diagnostics")
+    end, "LSP: Document diagnostics"
+    )
     map("n", "<leader>xw", require("telescope.builtin").diagnostics, "LSP: Workspace diagnostics")
 
-    map("n", "<leader>lf", function()
+    map("n", "<leader>lf", function ()
       lsp_format.format()
-    end, "LSP: Format buffer")
-  end,
+    end, "LSP: Format buffer"
+    )
+  end
 })
 
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = vim.api.nvim_create_augroup("LspFormatOnSave", { clear = true }),
-  pattern = { "*.rs", "*.lua", "*.py", "*.c", "*.cpp", "*.h", "*.ts" },
-  callback = function(args)
+  pattern = { "*.rs", "*.lua", "*.py" },
+  callback = function (args)
     lsp_format.format({ bufnr = args.buf, silent = true })
-  end,
+  end
 })
