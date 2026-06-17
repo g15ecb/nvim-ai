@@ -1,7 +1,7 @@
 return {
   "nvim-treesitter/nvim-treesitter",
   event = { "BufReadPre", "BufNewFile" },
-  config = function()
+  config = function ()
     require("nvim-treesitter.configs").setup({
       ensure_installed = {
         "lua",
@@ -10,15 +10,16 @@ return {
         "toml",
         "json",
         "yaml",
+        "go"
       },
       highlight = {
-        enable = true,
+        enable = true
       },
       indent = {
-        enable = true,
+        enable = true
       },
-      auto_install = true,
+      auto_install = true
     })
   end,
-  build = ":TSUpdate",
+  build = ":TSUpdate"
 }
