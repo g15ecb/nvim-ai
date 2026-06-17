@@ -14,6 +14,14 @@ opt.background = "dark"
 opt.cursorline = true
 opt.signcolumn = "yes"
 opt.syntax = "on"
+opt.ignorecase = true
+opt.smartcase = true
+opt.splitright = true
+opt.splitbelow = true
+opt.undofile = true
+opt.scrolloff = 8
+opt.sidescrolloff = 8
+opt.inccommand = "split"
 
 -- Automatically reload files when they change on disk
 opt.autoread = true

@@ -4,13 +4,19 @@ return {
   config = function ()
     require("nvim-treesitter.configs").setup({
       ensure_installed = {
+        "bash",
         "lua",
-        "python",
         "rust",
         "toml",
         "json",
         "yaml",
-        "go"
+        "go",
+        "markdown",
+        "markdown_inline",
+        "query",
+        "regex",
+        "vim",
+        "vimdoc"
       },
       highlight = {
         enable = true
