@@ -113,7 +113,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = vim.api.nvim_create_augroup("LspFormatOnSave", { clear = true }),
-  pattern = { "*.rs", "*.lua", "*.go" },
+  pattern = { "*.rs", "*.lua" },
   callback = function (args)
     lsp_format.format({ bufnr = args.buf, silent = true })
   end

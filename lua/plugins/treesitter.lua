@@ -10,7 +10,6 @@ return {
         "toml",
         "json",
         "yaml",
-        "go",
         "markdown",
         "markdown_inline",
         "query",

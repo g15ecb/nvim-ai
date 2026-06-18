@@ -14,8 +14,7 @@ return {
       require("mason-lspconfig").setup({
         ensure_installed = {
           "rust_analyzer",
-          "lua_ls",
-          "gopls"
+          "lua_ls"
         },
         automatic_installation = true
       })
@@ -34,8 +33,7 @@ return {
             }
           }
         },
-        rust_analyzer = {},
-        gopls = {}
+        rust_analyzer = {}
       }
 
       for name, opts in pairs(servers) do
