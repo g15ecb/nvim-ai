@@ -33,7 +33,15 @@ return {
             }
           }
         },
-        rust_analyzer = {}
+        rust_analyzer = {
+          settings = {
+            ["rust-analyzer"] = {
+              check = { command = "clippy" },
+              cargo = { features = "all" },
+              procMacro = { enable = true },
+            },
+          },
+        }
       }
 
       for name, opts in pairs(servers) do
