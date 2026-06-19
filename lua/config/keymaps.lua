@@ -87,7 +87,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     map("n", "H", vim.lsp.buf.hover, "LSP: Hover")
     map("n", "<leader>rn", vim.lsp.buf.rename, "LSP: Rename")
-    map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "LSP: Code action")
+    map({ "n", "v" }, "<leader>ca", function()
+      require("tiny-code-action").code_action()
+    end, "LSP: Code action")
 
     map("n", "[d", function ()
       vim.diagnostic.jump({ count = -1 })
