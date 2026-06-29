@@ -14,7 +14,8 @@ return {
       require("mason-lspconfig").setup({
         ensure_installed = {
           "rust_analyzer",
-          "lua_ls"
+          "lua_ls",
+          "basedpyright"
         },
         automatic_installation = true
       })
@@ -32,6 +33,19 @@ return {
               hint = { enable = true }
             }
           }
+        },
+        basedpyright = {
+          settings = {
+            basedpyright = {
+              analysis = {
+                typeCheckingMode = "standard",
+                autoImportCompletions = true,
+                autoSearchPaths = true,
+                diagnosticMode = "workspace",
+                stubPath = vim.fn.expand("~/.config/nvim/stubs"),
+              },
+            },
+          },
         },
         rust_analyzer = {
           settings = {
