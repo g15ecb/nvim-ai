@@ -6,7 +6,7 @@ return {
       "williamboman/mason-lspconfig.nvim",
       { "folke/lazydev.nvim", ft = "lua", opts = {} }
     },
-    config = function ()
+    config = function()
       if vim.g.__lsp_setup_done then
         return
       end
@@ -15,7 +15,8 @@ return {
         ensure_installed = {
           "rust_analyzer",
           "lua_ls",
-          "basedpyright"
+          "basedpyright",
+          "gopls"
         },
         automatic_installation = true
       })
@@ -41,20 +42,21 @@ return {
                 typeCheckingMode = "standard",
                 autoImportCompletions = true,
                 autoSearchPaths = true,
-                diagnosticMode = "workspace",
-                stubPath = vim.fn.expand("~/.config/nvim/stubs"),
-              },
-            },
-          },
+                diagnosticMode = "workspace"
+                --stubPath = vim.fn.expand("~/.config/nvim/stubs")
+              }
+            }
+          }
         },
+        gopls = {},
         rust_analyzer = {
           settings = {
             ["rust-analyzer"] = {
               check = { command = "clippy" },
               cargo = { features = "all" },
-              procMacro = { enable = true },
-            },
-          },
+              procMacro = { enable = true }
+            }
+          }
         }
       }
 
@@ -69,7 +71,7 @@ return {
       -- Deduplicate same-name clients per buffer (prevents double diagnostics)
       vim.api.nvim_create_autocmd("LspAttach", {
         group = vim.api.nvim_create_augroup("LspDedupe", { clear = true }),
-        callback = function (args)
+        callback = function(args)
           local new_client = vim.lsp.get_client_by_id(args.data.client_id)
           if not new_client then
             return
@@ -88,7 +90,7 @@ return {
           end
           if #same > 0 then
             -- Keep the first existing, stop the newly attached duplicate
-            vim.schedule(function ()
+            vim.schedule(function()
               if new_client and not new_client.is_stopped() then
                 new_client.stop()
               end
