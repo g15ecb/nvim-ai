@@ -15,8 +15,7 @@ return {
         ensure_installed = {
           "rust_analyzer",
           "lua_ls",
-          "basedpyright",
-          "gopls"
+          "basedpyright"
         },
         automatic_installation = true
       })
@@ -48,7 +47,6 @@ return {
             }
           }
         },
-        gopls = {},
         rust_analyzer = {
           settings = {
             ["rust-analyzer"] = {
