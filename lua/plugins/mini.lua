@@ -12,5 +12,9 @@ return {
     require("mini.files").setup({
       -- No specific options needed for a default setup
     })
+
+    -- Icon provider used by mini.files, snacks, lualine, etc.
+    require("mini.icons").setup()
+    require("mini.icons").mock_nvim_web_devicons()
   end,
 }

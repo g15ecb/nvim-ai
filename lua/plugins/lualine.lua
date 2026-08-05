@@ -1,7 +1,7 @@
 return {
   'nvim-lualine/lualine.nvim',
   event = "VimEnter",
-  dependencies = { 'nvim-tree/nvim-web-devicons' },
+  dependencies = { 'echasnovski/mini.nvim' },
   opts = function()
     local function lsp_status()
       local buf = vim.api.nvim_get_current_buf()

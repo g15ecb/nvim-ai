@@ -3,6 +3,14 @@ return {
   priority = 1000,
   lazy = false,
   opts = {
-    picker = { enabled = true },
+    picker = {
+      enabled = true,
+      sources = {
+        files = { layout = { preset = "ivy", preview = false } },
+        git_files = { layout = { preset = "ivy", preview = false } },
+        buffers = { layout = { preset = "ivy", preview = false } },
+        grep = { layout = { preset = "ivy" } },
+      },
+    },
   },
 }

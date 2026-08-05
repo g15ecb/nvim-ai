@@ -17,43 +17,42 @@ end, { desc = "File explorer" }
 )
 
 vim.keymap.set("n", "<leader>b", function ()
-  require("telescope.builtin").buffers()
+  Snacks.picker.buffers()
 end, { desc = "Buffers" }
 )
 
 vim.keymap.set("n", "<leader>f", function ()
-  local builtin = require("telescope.builtin")
-  local ok = pcall(builtin.git_files, { show_untracked = true })
+  local ok = pcall(Snacks.picker.git_files)
   if not ok then
-    builtin.find_files()
+    Snacks.picker.files()
   end
 end, { desc = "Project files" }
 )
 
 vim.keymap.set("n", "<leader>g", function ()
-  require("telescope.builtin").live_grep()
+  Snacks.picker.grep()
 end, { desc = "Live grep" }
 )
 
 vim.keymap.set("n", "<leader>h", function ()
-  require("telescope.builtin").grep_string({ search = vim.fn.expand("<cword>") })
+  Snacks.picker.grep_word()
 end, { desc = "Grep word" }
 )
 
 vim.keymap.set("n", "<leader>?", function ()
-  require("telescope.builtin").keymaps()
+  Snacks.picker.keymaps()
 end, { desc = "Search keymaps" }
 )
 
 -- Symbols
 vim.keymap.set("n", "gl", function ()
-  require("telescope.builtin").lsp_document_symbols()
+  Snacks.picker.lsp_symbols()
 end, { desc = "Document symbols" }
 )
 
 vim.keymap.set("n", "gk", function ()
-  require("telescope.builtin").lsp_dynamic_workspace_symbols({
-    symbols = { "class", "struct", "interface", "type", "enum" }
+  Snacks.picker.lsp_workspace_symbols({
+    filter = { default = { "Class", "Struct", "Interface", "Enum", "TypeParameter" } },
   })
 end, { desc = "Workspace types" }
 )
@@ -78,11 +77,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.keymap.set(mode, lhs, rhs, options)
     end
 
-    map("n", "gd", require("telescope.builtin").lsp_definitions, "LSP: Definitions")
-    map("n", "gr", require("telescope.builtin").lsp_references, "LSP: References")
-    map("n", "gi", require("telescope.builtin").lsp_implementations, "LSP: Implementations")
-    map("n", "gy", require("telescope.builtin").lsp_type_definitions, "LSP: Type definitions")
-    map("n", "gh", require("telescope.builtin").lsp_incoming_calls, "LSP: Incoming calls")
+    map("n", "gd", Snacks.picker.lsp_definitions, "LSP: Definitions")
+    map("n", "gr", Snacks.picker.lsp_references, "LSP: References")
+    map("n", "gi", Snacks.picker.lsp_implementations, "LSP: Implementations")
+    map("n", "gy", Snacks.picker.lsp_type_definitions, "LSP: Type definitions")
+    map("n", "gh", Snacks.picker.lsp_incoming_calls, "LSP: Incoming calls")
     map("n", "gD", vim.lsp.buf.declaration, "LSP: Declaration")
 
     map("n", "H", vim.lsp.buf.hover, "LSP: Hover")
@@ -101,10 +100,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
     )
     map("n", "<leader>xl", vim.diagnostic.open_float, "LSP: Line diagnostics")
     map("n", "<leader>xd", function ()
-      require("telescope.builtin").diagnostics({ bufnr = 0 })
+      Snacks.picker.diagnostics_buffer()
     end, "LSP: Document diagnostics"
     )
-    map("n", "<leader>xw", require("telescope.builtin").diagnostics, "LSP: Workspace diagnostics")
+    map("n", "<leader>xw", Snacks.picker.diagnostics, "LSP: Workspace diagnostics")
 
     map("n", "<leader>lf", function ()
       lsp_format.format()
