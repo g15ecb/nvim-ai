@@ -15,7 +15,7 @@ return {
         ensure_installed = {
           "rust_analyzer",
           "lua_ls",
-          "basedpyright"
+          "pyright"
         },
         automatic_installation = true
       })
