@@ -57,7 +57,13 @@ vim.keymap.set("n", "gl", function ()
   if has_symbol_client then
     Snacks.picker.lsp_symbols()
   else
-    Snacks.picker.treesitter()
+    Snacks.picker.treesitter({
+      filter = {
+        default = { "Class", "Enum", "Field", "Function", "Method", "Namespace", "Struct", "Trait" },
+        markdown = true,
+        help = true,
+      },
+    })
   end
 end, { desc = "Document symbols" }
 )
