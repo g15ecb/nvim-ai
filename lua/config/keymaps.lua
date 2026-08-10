@@ -46,7 +46,19 @@ end, { desc = "Search keymaps" }
 
 -- Symbols
 vim.keymap.set("n", "gl", function ()
-  Snacks.picker.lsp_symbols()
+  local has_symbol_client = false
+  for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
+    if client:supports_method("textDocument/documentSymbol") then
+      has_symbol_client = true
+      break
+    end
+  end
+
+  if has_symbol_client then
+    Snacks.picker.lsp_symbols()
+  else
+    Snacks.picker.treesitter()
+  end
 end, { desc = "Document symbols" }
 )
 
