@@ -15,7 +15,8 @@ return {
         ensure_installed = {
           "rust_analyzer",
           "lua_ls",
-          "pyright"
+          "pyright",
+          "zls"
         },
         automatic_installation = true
       })
@@ -55,7 +56,8 @@ return {
               procMacro = { enable = true }
             }
           }
-        }
+        },
+        zls = {}
       }
 
       for name, opts in pairs(servers) do
