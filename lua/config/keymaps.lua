@@ -22,8 +22,9 @@ end, { desc = "Buffers" }
 )
 
 vim.keymap.set("n", "<leader>f", function ()
-  local ok = pcall(Snacks.picker.git_files)
-  if not ok then
+  if Snacks.git.get_root() then
+    Snacks.picker.git_files()
+  else
     Snacks.picker.files()
   end
 end, { desc = "Project files" }
