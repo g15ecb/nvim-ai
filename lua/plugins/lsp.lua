@@ -57,7 +57,12 @@ return {
             }
           }
         },
-        zls = {}
+        zls = {},
+        quint = {
+          cmd = { "quint-language-server", "--stdio" },
+          filetypes = { "quint" },
+          root_markers = { ".git" }
+        }
       }
 
       for name, opts in pairs(servers) do
