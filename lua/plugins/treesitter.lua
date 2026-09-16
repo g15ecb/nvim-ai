@@ -8,6 +8,8 @@ return {
         "lua",
         "python",
         "rust",
+        "ocaml",
+        "ocaml_interface",
         "toml",
         "json",
         "yaml",

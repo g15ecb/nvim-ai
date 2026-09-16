@@ -58,6 +58,7 @@ return {
           }
         },
         zls = {},
+        ocamllsp = {},
         quint = {
           cmd = { "quint-language-server", "--stdio" },
           filetypes = { "quint" },
