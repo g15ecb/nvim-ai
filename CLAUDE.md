@@ -27,11 +27,11 @@ Dependencies to be aware of:
 **Load order** (from `init.lua`, order matters):
 1. `lua/config/basic.lua` — leader key (`;`), core `vim.opt` settings, autoread/checktime autocmd. Must load first since it sets `mapleader`/`maplocalleader` before anything binds keys.
 2. `lua/config/lazy.lua` — bootstraps lazy.nvim (clones it if missing) and loads every spec under `lua/plugins/*.lua` via `{ import = "plugins" }`.
-3. `lua/config/keymaps.lua` — all non-plugin-local keymaps, including the `LspAttach` autocmd that wires up LSP-specific keymaps and a `BufWritePre` autocmd that runs format-on-save for `*.rs`, `*.lua`, `*.py`.
+3. `lua/config/keymaps.lua` — all non-plugin-local keymaps, including the `LspAttach` autocmd that wires up LSP-specific keymaps and a `BufWritePre` autocmd that runs format-on-save for `*.rs` and `*.lua`.
 4. `lua/config/treesitter_compat.lua` — a compatibility shim patching `vim.treesitter.get_node_text` for a Neovim 0.12 API change (older TS queries pass captures as `TSNode[]` now instead of a bare `TSNode`).
 
 **Plugin specs** (`lua/plugins/*.lua`): one file per plugin or tightly-related group, each returning a `lazy.nvim` spec table. Notable ones:
-- `lsp.lua` — the LSP core. Configures `mason-lspconfig` (ensures `rust_analyzer`, `lua_ls`, `basedpyright`), builds capabilities from `blink.cmp`, then loops over a `servers` table calling `vim.lsp.config()` + `vim.lsp.enable()` per server (the new Neovim 0.11+ native LSP config API, not `lspconfig.setup()`). Also installs an `LspAttach` autocmd that deduplicates same-name clients per buffer/root (prevents doubled diagnostics), and configures `vim.diagnostic.config()` for signs/float/virtual text. Guards against double-setup with `vim.g.__lsp_setup_done`.
+- `lsp.lua` — the LSP core. Configures `mason-lspconfig` (ensures `rust_analyzer` and `lua_ls`), builds capabilities from `blink.cmp`, then loops over a `servers` table calling `vim.lsp.config()` + `vim.lsp.enable()` per server (the new Neovim 0.11+ native LSP config API, not `lspconfig.setup()`). Also installs an `LspAttach` autocmd that deduplicates same-name clients per buffer/root (prevents doubled diagnostics), and configures `vim.diagnostic.config()` for signs/float/virtual text. Guards against double-setup with `vim.g.__lsp_setup_done`.
 - `mason.lua` — just the Mason UI/log config; installation lists live in `lsp.lua`, not here.
 - `cmp.lua` — `blink.cmp` (Rust-backed completion engine, not nvim-cmp) with `super-tab` keymap preset; supplies `capabilities` consumed by `lsp.lua`.
 - `treesitter.lua` — `ensure_installed` parser list and highlight/indent config.
@@ -43,7 +43,7 @@ Dependencies to be aware of:
 
 **Formatting model**: there is no dedicated formatter plugin (no conform.nvim, etc.) — all formatting goes through attached LSP clients via `lsp_format.lua`.
 
-**Language server baseline**: Lua, Rust, Go, C/C++, TypeScript/JavaScript, and Python (basedpyright/Ruff). Note `lsp.lua`'s `mason-lspconfig.ensure_installed` currently only lists `rust_analyzer`, `lua_ls`, `basedpyright` — other servers rely on `automatic_installation` or manual `:Mason` install.
+**Language server baseline**: Rust, Lua, and Quint. Mason ensures `rust_analyzer` and `lua_ls` are installed; automatic server enabling is disabled, and `lsp.lua` explicitly enables these three servers. Quint uses the separately installed `quint-language-server` executable, with filetype detection and Vim syntax highlighting in `ftdetect/quint.lua` and `syntax/quint.vim`.
 
 **Keymap convention**: leader is `;`. Global keymaps live in `lua/config/keymaps.lua`; LSP-specific keymaps are scoped to the buffer inside the `LspAttach` autocmd there rather than being set globally. Plugin-specific keymaps (e.g. `flash.nvim`) are declared inline in that plugin's spec via the `keys` table instead.
 

@@ -4,21 +4,8 @@ return {
   config = function ()
     require("nvim-treesitter.configs").setup({
       ensure_installed = {
-        "bash",
         "lua",
-        "python",
-        "rust",
-        "ocaml",
-        "ocaml_interface",
-        "toml",
-        "json",
-        "yaml",
-        "markdown",
-        "markdown_inline",
-        "query",
-        "regex",
-        "vim",
-        "vimdoc"
+        "rust"
       },
       highlight = {
         enable = true
@@ -26,7 +13,7 @@ return {
       indent = {
         enable = true
       },
-      auto_install = true
+      auto_install = false
     })
   end,
   build = ":TSUpdate"

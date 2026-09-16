@@ -14,11 +14,9 @@ return {
       require("mason-lspconfig").setup({
         ensure_installed = {
           "rust_analyzer",
-          "lua_ls",
-          "pyright",
-          "zls"
+          "lua_ls"
         },
-        automatic_installation = true
+        automatic_enable = false
       })
 
       local capabilities = require("blink.cmp").get_lsp_capabilities()
@@ -35,19 +33,6 @@ return {
             }
           }
         },
-        basedpyright = {
-          settings = {
-            basedpyright = {
-              analysis = {
-                typeCheckingMode = "standard",
-                autoImportCompletions = true,
-                autoSearchPaths = true,
-                diagnosticMode = "workspace"
-                --stubPath = vim.fn.expand("~/.config/nvim/stubs")
-              }
-            }
-          }
-        },
         rust_analyzer = {
           settings = {
             ["rust-analyzer"] = {
@@ -57,8 +42,6 @@ return {
             }
           }
         },
-        zls = {},
-        ocamllsp = {},
         quint = {
           cmd = { "quint-language-server", "--stdio" },
           filetypes = { "quint" },
