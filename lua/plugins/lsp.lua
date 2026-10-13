@@ -41,11 +41,6 @@ return {
               procMacro = { enable = true }
             }
           }
-        },
-        quint = {
-          cmd = { "quint-language-server", "--stdio" },
-          filetypes = { "quint" },
-          root_markers = { ".git" }
         }
       }
 
