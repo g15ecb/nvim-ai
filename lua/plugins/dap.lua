@@ -1,6 +1,21 @@
 return {
   "mfussenegger/nvim-dap",
+  dependencies = { "williamboman/mason.nvim" },
   config = function()
+    local registry = require("mason-registry")
+    registry.refresh(function()
+      if registry.is_installed("codelldb") then
+        return
+      end
+      local ok, pkg = pcall(registry.get_package, "codelldb")
+      if not ok then
+        vim.notify("codelldb is not in the Mason registry", vim.log.levels.WARN)
+        return
+      end
+      vim.notify("Installing codelldb", vim.log.levels.INFO)
+      pkg:install()
+    end)
+
     local dap = require("dap")
     local widgets = require("dap.ui.widgets")
     local variables = widgets.sidebar(widgets.scopes)
@@ -15,7 +30,7 @@ return {
         end
       end)
       vim.notify(
-        "Debug: ;s continue | ;p breakpoint | ;j over | ;k into | ;l out | ;v variables | ;q stop",
+        "Debug: ;s continue | ;p breakpoint | ;j over | ;k into | ;L out | ;v variables | ;q stop",
         vim.log.levels.INFO
       )
     end
@@ -45,7 +60,8 @@ return {
     vim.keymap.set("n", "<leader>p", dap.toggle_breakpoint, { desc = "Debug: Toggle breakpoint" })
     vim.keymap.set("n", "<leader>j", dap.step_over, { desc = "Debug: Step over" })
     vim.keymap.set("n", "<leader>k", dap.step_into, { desc = "Debug: Step into" })
-    vim.keymap.set("n", "<leader>l", dap.step_out, { desc = "Debug: Step out" })
+    -- Not <leader>l: that prefix is Lean and <leader>lf format.
+    vim.keymap.set("n", "<leader>L", dap.step_out, { desc = "Debug: Step out" })
     vim.keymap.set("n", "<leader>v", variables.toggle, { desc = "Debug: Variables" })
     vim.keymap.set("n", "<leader>q", dap.terminate, { desc = "Debug: Stop" })
   end,

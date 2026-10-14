@@ -9,8 +9,16 @@ return {
     require("mini.bufremove").setup()
 
     -- Setup files explorer
-    require("mini.files").setup({
-      -- No specific options needed for a default setup
+    require("mini.files").setup()
+
+    vim.api.nvim_create_autocmd("VimEnter", {
+      group = vim.api.nvim_create_augroup("MiniFilesDir", { clear = true }),
+      callback = function()
+        local arg = vim.fn.argv(0)
+        if vim.fn.argc() == 1 and arg ~= "" and vim.fn.isdirectory(arg) == 1 then
+          require("mini.files").open(vim.fn.fnamemodify(arg, ":p"))
+        end
+      end,
     })
 
     -- Icon provider used by mini.files, snacks, lualine, etc.
