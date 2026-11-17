@@ -43,7 +43,7 @@ Dependencies to be aware of:
 
 **Formatting model**: there is no dedicated formatter plugin (no conform.nvim, etc.) — all formatting goes through attached LSP clients via `lsp_format.lua`.
 
-**Language server baseline**: Rust and Lua. Mason ensures `rust_analyzer` and `lua_ls` are installed; automatic server enabling is disabled, and `lsp.lua` explicitly enables these two servers.
+**Language server baseline**: Rust, Lua, and Quint. Mason ensures `rust_analyzer` and `lua_ls` are installed and enables them; Quint uses the separately installed `quint-language-server` executable, explicitly enabled in `lsp.lua`, with filetype detection and Vim syntax highlighting in `ftdetect/quint.lua` and `syntax/quint.vim`.
 
 **Keymap convention**: leader is `;`. Global keymaps live in `lua/config/keymaps.lua`; LSP-specific keymaps are scoped to the buffer inside the `LspAttach` autocmd there rather than being set globally. Plugin-specific keymaps (e.g. `flash.nvim`) are declared inline in that plugin's spec via the `keys` table instead.
 

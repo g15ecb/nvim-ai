@@ -31,6 +31,14 @@ return {
       },
     })
 
+    -- Not managed by Mason; install quint-language-server separately.
+    vim.lsp.config("quint", {
+      cmd = { "quint-language-server", "--stdio" },
+      filetypes = { "quint" },
+      root_markers = { ".git" },
+    })
+    vim.lsp.enable("quint")
+
     require("mason-lspconfig").setup({
       ensure_installed = {
         "rust_analyzer",
