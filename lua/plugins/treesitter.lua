@@ -10,7 +10,7 @@ return {
     })
 
     -- No-op once installed. Needs the tree-sitter CLI, not just the library.
-    treesitter.install({ "lua", "rust", "java" })
+    treesitter.install({ "lua", "rust", "java", "go", "gomod", "gosum", "gowork" })
 
     local group = vim.api.nvim_create_augroup("TreesitterStart", { clear = true })
     local function start(bufnr)

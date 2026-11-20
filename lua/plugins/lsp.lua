@@ -31,6 +31,24 @@ return {
       },
     })
 
+    vim.lsp.config("gopls", {
+      settings = {
+        gopls = {
+          staticcheck = true,
+          usePlaceholders = false,
+          analyses = { unusedparams = true, shadow = true },
+          hints = {
+            assignVariableTypes = true,
+            compositeLiteralFields = true,
+            constantValues = true,
+            functionTypeParameters = true,
+            parameterNames = true,
+            rangeVariableTypes = true,
+          },
+        },
+      },
+    })
+
     -- Not managed by Mason; install quint-language-server separately.
     vim.lsp.config("quint", {
       cmd = { "quint-language-server", "--stdio" },
@@ -43,6 +61,7 @@ return {
       ensure_installed = {
         "rust_analyzer",
         "lua_ls",
+        "gopls",
       },
     })
 

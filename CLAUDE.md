@@ -27,7 +27,7 @@ Dependencies to be aware of:
 **Load order** (from `init.lua`, order matters):
 1. `lua/config/basic.lua` — leader key (`;`), core `vim.opt` settings, autoread/checktime autocmd. Must load first since it sets `mapleader`/`maplocalleader` before anything binds keys.
 2. `lua/config/lazy.lua` — bootstraps lazy.nvim (clones it if missing) and loads every spec under `lua/plugins/*.lua` via `{ import = "plugins" }`.
-3. `lua/config/keymaps.lua` — all non-plugin-local keymaps, including the `LspAttach` autocmd that wires up LSP-specific keymaps and a `BufWritePre` autocmd that runs format-on-save for `*.rs` and `*.lua`.
+3. `lua/config/keymaps.lua` — all non-plugin-local keymaps, including the `LspAttach` autocmd that wires up LSP-specific keymaps and a `BufWritePre` autocmd that runs format-on-save for `*.rs`, `*.lua`, and `*.go`.
 4. `lua/config/treesitter_compat.lua` — a compatibility shim patching `vim.treesitter.get_node_text` for a Neovim 0.12 API change (older TS queries pass captures as `TSNode[]` now instead of a bare `TSNode`).
 
 **Plugin specs** (`lua/plugins/*.lua`): one file per plugin or tightly-related group, each returning a `lazy.nvim` spec table. Notable ones:
@@ -43,7 +43,7 @@ Dependencies to be aware of:
 
 **Formatting model**: there is no dedicated formatter plugin (no conform.nvim, etc.) — all formatting goes through attached LSP clients via `lsp_format.lua`.
 
-**Language server baseline**: Rust, Lua, and Quint. Mason ensures `rust_analyzer` and `lua_ls` are installed and enables them; Quint uses the separately installed `quint-language-server` executable, explicitly enabled in `lsp.lua`, with filetype detection and Vim syntax highlighting in `ftdetect/quint.lua` and `syntax/quint.vim`.
+**Language server baseline**: Rust, Lua, Go, and Quint. Mason ensures `rust_analyzer`, `lua_ls`, and `gopls` are installed and enables them; Quint uses the separately installed `quint-language-server` executable, explicitly enabled in `lsp.lua`, with filetype detection and Vim syntax highlighting in `ftdetect/quint.lua` and `syntax/quint.vim`.
 
 **Keymap convention**: leader is `;`. Global keymaps live in `lua/config/keymaps.lua`; LSP-specific keymaps are scoped to the buffer inside the `LspAttach` autocmd there rather than being set globally. Plugin-specific keymaps (e.g. `flash.nvim`) are declared inline in that plugin's spec via the `keys` table instead.
 
