@@ -31,24 +31,6 @@ return {
       },
     })
 
-    vim.lsp.config("gopls", {
-      settings = {
-        gopls = {
-          staticcheck = true,
-          usePlaceholders = false,
-          analyses = { unusedparams = true, shadow = true },
-          hints = {
-            assignVariableTypes = true,
-            compositeLiteralFields = true,
-            constantValues = true,
-            functionTypeParameters = true,
-            parameterNames = true,
-            rangeVariableTypes = true,
-          },
-        },
-      },
-    })
-
     -- quint-language-server (0.21.0) reports documentSymbol end positions with
     -- bogus characters (e.g. character 51379 on a line containing only "}").
     -- vim.str_byteindex() errors on those, breaking the symbol picker. Clamp
@@ -106,7 +88,6 @@ return {
       ensure_installed = {
         "rust_analyzer",
         "lua_ls",
-        "gopls",
       },
     })
 

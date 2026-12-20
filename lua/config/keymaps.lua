@@ -128,7 +128,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   group = vim.api.nvim_create_augroup("LspFormatOnSave", { clear = true }),
   callback = function(args)
     local ft = vim.bo[args.buf].filetype
-    if ft == "rust" or ft == "lua" or ft == "go" then
+    if ft == "rust" or ft == "lua" then
       lsp_format.format({ bufnr = args.buf, silent = true })
     end
   end,
