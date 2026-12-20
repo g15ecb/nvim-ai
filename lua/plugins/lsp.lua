@@ -49,11 +49,56 @@ return {
       },
     })
 
+    -- quint-language-server (0.21.0) reports documentSymbol end positions with
+    -- bogus characters (e.g. character 51379 on a line containing only "}").
+    -- vim.str_byteindex() errors on those, breaking the symbol picker. Clamp
+    -- every position to the buffer before any caller sees the result. This
+    -- wraps client:request rather than using `handlers` because pickers such
+    -- as Snacks pass their own callback and bypass config handlers.
+    local function clamp_symbol_ranges(symbols, bufnr, encoding)
+      local line_count = vim.api.nvim_buf_line_count(bufnr)
+      local function clamp(pos)
+        if pos.line >= line_count then
+          pos.line = line_count - 1
+          pos.character = math.huge
+        end
+        local line = vim.api.nvim_buf_get_lines(bufnr, pos.line, pos.line + 1, false)[1] or ""
+        pos.character = math.min(pos.character, vim.str_utfindex(line, encoding))
+      end
+      local function walk(list)
+        for _, symbol in ipairs(list) do
+          local range = symbol.range or (symbol.location and symbol.location.range)
+          for _, r in ipairs({ range, symbol.selectionRange }) do
+            clamp(r.start)
+            clamp(r["end"])
+          end
+          walk(symbol.children or {})
+        end
+      end
+      walk(symbols)
+    end
+
     -- Not managed by Mason; install quint-language-server separately.
     vim.lsp.config("quint", {
       cmd = { "quint-language-server", "--stdio" },
       filetypes = { "quint" },
       root_markers = { ".git" },
+      on_init = function(client)
+        local request = client.request
+        client.request = function(self, method, params, handler, bufnr)
+          if method == "textDocument/documentSymbol" and handler then
+            local inner = handler
+            handler = function(err, result, ctx, config)
+              local buf = vim.uri_to_bufnr(params.textDocument.uri)
+              if type(result) == "table" and vim.api.nvim_buf_is_loaded(buf) then
+                clamp_symbol_ranges(result, buf, self.offset_encoding)
+              end
+              return inner(err, result, ctx, config)
+            end
+          end
+          return request(self, method, params, handler, bufnr)
+        end
+      end,
     })
     vim.lsp.enable("quint")
 
