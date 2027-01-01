@@ -1,0 +1,45 @@
+name: CodeGraph picker
+on:
+  pull_request:
+    paths:
+      - lua/config/codegraph.lua
+      - lua/config/keymaps.lua
+      - lua/plugins/snacks.lua
+      - lazy-lock.json
+      - tests/codegraph.lua
+      - .github/workflows/codegraph.yml
+permissions:
+  contents: read
+jobs:
+  navigation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      CODEGRAPH_TELEMETRY: "0"
+      CODEGRAPH_NO_DAEMON: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the devbox editor and CLI versions
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o nvim.tgz https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz
+          curl -fsSL --retry 3 -o graph.tgz https://github.com/colbymchenry/codegraph/releases/download/v1.6.7/codegraph-linux-x64.tar.gz
+          echo 'c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0  nvim.tgz' | sha256sum -c -
+          echo '55910bef8053997c5ffd0224e87d6543a498f0ad7ac320458fb33df662217a16  graph.tgz' | sha256sum -c -
+          tar xzf nvim.tgz
+          tar xzf graph.tgz
+          echo "$PWD/nvim-linux-x86_64/bin" >> "$GITHUB_PATH"
+          echo "$PWD/codegraph-linux-x64/bin" >> "$GITHUB_PATH"
+      - name: Load locked plugins and exercise the mappings
+        run: |
+          for plugin in lazy.nvim snacks.nvim; do
+            pin=$(jq -er --arg p "$plugin" '.[$p].commit' lazy-lock.json)
+            [[ "$pin" =~ ^[a-f0-9]{40}$ ]]
+            dir="$RUNNER_TEMP/$plugin"
+            git init -q "$dir"
+            git -C "$dir" fetch -q --depth=1 "https://github.com/folke/$plugin.git" "$pin"
+            git -C "$dir" checkout -q --detach FETCH_HEAD
+          done
+          nvim --headless -u NONE -i NONE -l tests/codegraph.lua "$RUNNER_TEMP"
