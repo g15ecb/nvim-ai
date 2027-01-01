@@ -73,7 +73,9 @@ local function results(root, command, query, text)
     opts.actions = {
       graph_report = function(picker)
         picker:close()
-        vim.schedule(function() report(text) end)
+        vim.schedule(function()
+          report(text)
+        end)
       end,
     }
     opts.win = {
@@ -86,6 +88,9 @@ local function results(root, command, query, text)
     local nodes = ok and type(data) == "table" and data[command == "callers" and "callers" or "affected"]
     if type(nodes) ~= "table" then
       return warn(text:sub(1, 300))
+    end
+    if data.changedOnDisk and #data.changedOnDisk > 0 then
+      warn("Indexed files have changed. Run codegraph sync to refresh line numbers")
     end
     if data.ambiguous then
       opts.title = opts.title .. " (multiple definitions)"

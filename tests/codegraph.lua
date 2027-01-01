@@ -59,6 +59,13 @@ local rows = vim.tbl_map(function(item) return item.pos[1] end, calls:items())
 table.sort(rows)
 assert(vim.deep_equal(rows, { 3, 4 }), vim.inspect(rows))
 local target = calls:current().pos[1]
+assert(vim.wait(3000, function()
+  local win = calls.preview.win.win
+  if not win or not vim.api.nvim_win_is_valid(win) then return false end
+  local preview = vim.api.nvim_win_get_buf(win)
+  local line = vim.api.nvim_buf_get_lines(preview, target - 1, target, false)[1]
+  return line and line:find("validate_term", 1, true) and vim.api.nvim_win_get_cursor(win)[1] == target
+end), "Preview did not show the selected call site")
 calls:action("confirm")
 assert(vim.wait(2000, function()
   return vim.api.nvim_get_current_buf() == source and vim.fn.line(".") == target
@@ -83,9 +90,12 @@ close_report()
 -- A nested repository without an index must never query the parent graph.
 vim.fn.mkdir(root .. "/nested/.git", "p")
 vim.cmd.edit(vim.fn.fnameescape(root .. "/nested/other.rs"))
-local notice
+local notice, notify = nil, vim.notify
 vim.notify = function(msg) notice = msg end
 invoke("cs")
 assert(notice and notice:find("No index", 1, true), tostring(notice))
+vim.notify = notify
 vim.fn.delete(root, "rf")
 print("CodeGraph navigation passed")
+
+vim.cmd("checkhealth snacks")
