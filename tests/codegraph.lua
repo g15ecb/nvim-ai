@@ -95,7 +95,7 @@ vim.notify = function(msg) notice = msg end
 invoke("cs")
 assert(notice and notice:find("No index", 1, true), tostring(notice))
 vim.notify = notify
+vim.cmd("checkhealth snacks")
+vim.api.nvim_buf_delete(source, { force = true })
 vim.fn.delete(root, "rf")
 print("CodeGraph navigation passed")
-
-vim.cmd("checkhealth snacks")
