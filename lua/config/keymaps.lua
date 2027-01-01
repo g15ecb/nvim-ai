@@ -40,6 +40,19 @@ vim.keymap.set("n", "<leader>?", function()
   Snacks.picker.keymaps()
 end, { desc = "Search keymaps" })
 
+-- CodeGraph
+local function codegraph(key, command, desc)
+  vim.keymap.set("n", "<leader>c" .. key, function()
+    require("config.codegraph").open(command)
+  end, { desc = "CodeGraph: " .. desc })
+end
+
+codegraph("e", "explore", "Explore symbol")
+codegraph("c", "callers", "Find callers")
+codegraph("i", "impact", "Show impact")
+codegraph("q", "query", "Ask a question")
+codegraph("s", "status", "Index status")
+
 -- Symbols
 vim.keymap.set("n", "gl", function()
   local has_symbol_client = false
