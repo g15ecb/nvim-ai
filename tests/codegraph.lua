@@ -7,12 +7,14 @@ vim.opt.rtp:prepend(deps .. "/lazy.nvim")
 require("config.basic")
 local spec = require("plugins.snacks")
 spec.dir = deps .. "/snacks.nvim"
+vim.go.loadplugins = true -- -u NONE disables lazy.nvim setup by default.
 require("lazy").setup({ spec }, {
   lockfile = deps .. "/lazy-lock.json",
   change_detection = { enabled = false },
   performance = { rtp = { reset = false } },
 })
 require("config.keymaps")
+assert(Snacks and Snacks.picker, "Snacks failed to load")
 
 local root = vim.fn.tempname() .. " graph project"
 vim.fn.mkdir(root .. "/src", "p")
